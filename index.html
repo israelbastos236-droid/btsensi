@@ -3,182 +3,206 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BTSENSI - EMULADOR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTSENSI</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090611;color:white;
- font-family:Arial,sans-serif;padding:20px;
-}
-header{text-align:center;margin-bottom:25px}
-.logo{font-size:38px;font-weight:bold;color:#b45cff}
-header p{color:#c8b5dc}
-.container{
- max-width:650px;margin:auto;background:#160d25;
- padding:22px;border-radius:18px;
- border:1px solid #7435a8;
-}
-h2{color:#c78aff;text-align:center}
-h3{color:#d7aaff}
-.card{
- background:#211332;padding:16px;
- border-radius:12px;margin:14px 0;
-}
-button,select{
- width:100%;padding:13px;border:0;
- border-radius:9px;font-size:16px;
- margin-top:10px;
-}
-button{
- background:#8d35d1;color:white;
- font-weight:bold;cursor:pointer;
-}
-button:hover{background:#a84df0}
+body{margin:0;background:#090611;color:white;font-family:Arial;padding:18px}
+header{text-align:center;padding:20px}
+.logo{font-size:38px;font-weight:bold;color:#bd75ff}
+header p{color:#cbb5df}
+.container{max-width:650px;margin:auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.tabs button{background:#291638;border:1px solid #8d48c9}
+.tabs button.active{background:#963bd1}
+button,select{width:100%;padding:13px;border:0;border-radius:9px;font-size:16px;margin-top:8px}
+button{background:#8c39cb;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#a956e7}
 select{background:#30203f;color:white}
-.toggle{
- display:flex;align-items:center;
- justify-content:space-between;gap:12px;
-}
+.panel{display:none;background:#180e26;border:1px solid #7540a4;padding:18px;border-radius:15px}
+.panel.active{display:block}
+h2{text-align:center;color:#d4a0ff}
+h3{color:#d4a0ff}
+.card{background:#261735;padding:14px;border-radius:10px;margin:13px 0}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .toggle button{width:125px;margin:0}
-.off{background:#51465d}
+.off{background:#55465f}
 .on{background:#168c55}
-.value{
- display:flex;justify-content:space-between;
- padding:10px;background:#30203f;
- border-radius:8px;margin:7px 0;
-}
-.value strong{color:#d5a0ff}
-#resultado{display:none;margin-top:15px}
-.note{font-size:13px;color:#c5b5d2;line-height:1.5}
-footer{text-align:center;color:#927ba8;margin-top:20px}
+.value{display:flex;justify-content:space-between;padding:10px;background:#30203f;border-radius:8px;margin:7px 0}
+.value strong{color:#d7a5ff}
+.result{display:none;margin-top:15px}
+.small{font-size:13px;color:#c5b5d2;line-height:1.5}
+footer{text-align:center;color:#9b82b2;padding:20px}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">BT<span style="color:white">SENSI</span></div>
- <p>CONFIGURAÇÕES PARA FREE FIRE EM EMULADOR</p>
+ <p>GERADOR DE SENSIBILIDADE FREE FIRE</p>
 </header>
 
-<main class="container">
- <h2>PAINEL EMULADOR</h2>
+<div class="container">
+ <div class="tabs">
+  <button id="tabMobile" class="active" onclick="mostrar('mobile')">📱 MOBILE</button>
+  <button id="tabEmulador" onclick="mostrar('emulador')">🖥️ EMULADOR</button>
+ </div>
 
- <div class="card">
-  <h3>⚡ SÓ CAPA</h3>
-  <div class="toggle">
-   <span id="capaTexto">DESLIGADO</span>
-   <button id="capaBtn" class="off" onclick="alternar('capa')">DESLIGADO</button>
+ <section id="mobile" class="panel active">
+  <h2>GERAR SENSI MOBILE</h2>
+  <div class="card">
+   <h3>Escolhe a marca</h3>
+   <select id="marca" onchange="carregarModelos()">
+    <option>Samsung</option><option>Apple</option>
+    <option>Xiaomi</option><option>Redmi</option>
+    <option>Infinix</option><option>Tecno</option>
+    <option>Huawei</option><option>Oppo</option>
+    <option>Realme</option><option>Motorola</option>
+    <option>Vivo</option><option>Itel</option>
+    <option>OnePlus</option><option>Google Pixel</option>
+   </select>
+   <h3>Escolhe o modelo</h3>
+   <select id="modelo"></select>
+   <button onclick="gerarMobile()">GERAR SENSI MOBILE</button>
   </div>
-  <p class="note">Ativa ou desativa este perfil de sensibilidade. Não garante capa.</p>
- </div>
-
- <div class="card">
-  <h3>🚀 OTIMIZAR PC</h3>
-  <div class="toggle">
-   <span id="otimizarTexto">DESLIGADO</span>
-   <button id="otimizarBtn" class="off" onclick="alternar('otimizar')">DESLIGADO</button>
+  <div id="resultadoMobile" class="result card">
+   <h3>📱 TUA SENSI</h3>
+   <div id="valoresMobile"></div>
+   <button onclick="copiar('valoresMobile')">COPIAR SENSI</button>
   </div>
-  <div id="dicas" style="display:none">
-   <p>• Fecha programas desnecessários.</p>
-   <p>• Usa gráficos suaves no Free Fire.</p>
-   <p>• Experimenta 60 FPS, se o PC suportar.</p>
-   <p>• Mantém espaço livre no disco.</p>
+ </section>
+
+ <section id="emulador" class="panel">
+  <h2>GERAR SENSI EMULADOR</h2>
+
+  <div class="card">
+   <h3>⚡ SÓ CAPA</h3>
+   <div class="toggle">
+    <span id="capaTexto">DESLIGADO</span>
+    <button id="capaBtn" class="off" onclick="alternar('capa')">DESLIGADO</button>
+   </div>
+   <p class="small">Alterna o perfil de sensibilidade. Não garante headshots.</p>
   </div>
-  <p class="note">Mostra recomendações. O site não altera diretamente as definições do Windows.</p>
- </div>
 
- <div class="card">
-  <h3>🎮 ESCOLHE O EMULADOR</h3>
-  <select id="emulador">
-   <option>BlueStacks 5</option>
-   <option>MSI App Player</option>
-   <option>LDPlayer</option>
-  </select>
- </div>
-
- <div class="card">
-  <h3>🎯 GERADOR DE SENSIBILIDADE</h3>
-  <button onclick="gerar()">GERAR SENSI</button>
-  <div id="resultado">
-   <div class="value">Geral <strong id="geral"></strong></div>
-   <div class="value">Ponto vermelho <strong id="vermelho"></strong></div>
-   <div class="value">Mira 2x <strong id="mira2"></strong></div>
-   <div class="value">Mira 4x <strong id="mira4"></strong></div>
-   <div class="value">Mira AWM <strong id="awm"></strong></div>
-   <div class="value">Câmera livre <strong id="camera"></strong></div>
-   <button onclick="copiar()">COPIAR SENSI</button>
+  <div class="card">
+   <h3>🚀 OTIMIZAR PC</h3>
+   <div class="toggle">
+    <span id="pcTexto">DESLIGADO</span>
+    <button id="pcBtn" class="off" onclick="alternar('pc')">DESLIGADO</button>
+   </div>
+   <div id="dicas" style="display:none">
+    <p>• Fecha programas que não estás a usar.</p>
+    <p>• Experimenta resolução 1280 × 720.</p>
+    <p>• Ajusta o FPS ao desempenho do PC.</p>
+    <p>• Mantém espaço livre no disco.</p>
+   </div>
+   <p class="small">Mostra recomendações; não altera automaticamente o Windows.</p>
   </div>
- </div>
 
- <div class="card">
-  <h3>⚙️ RECOMENDAÇÕES PARA PC</h3>
-  <p>• RAM: 8 GB ou mais, conforme o emulador.</p>
-  <p>• Resolução inicial: 1280 × 720.</p>
-  <p>• Fecha aplicações que não estás a usar.</p>
-  <p>• Ajusta o FPS de acordo com o desempenho do PC.</p>
- </div>
+  <div class="card">
+   <h3>Escolhe o emulador</h3>
+   <select id="emuladorEscolhido">
+    <option>BlueStacks 5</option>
+    <option>MSI App Player</option>
+    <option>LDPlayer</option>
+   </select>
+   <button onclick="gerarEmulador()">GERAR SENSI EMULADOR</button>
+  </div>
 
- <p class="note">A sensibilidade é uma sugestão inicial. Ajusta os valores conforme a tua jogabilidade e o desempenho do computador.</p>
-</main>
-
-<footer>© BTSENSI - EMULADOR</footer>
+  <div id="resultadoEmulador" class="result card">
+   <h3>🖥️ TUA SENSI</h3>
+   <div id="valoresEmulador"></div>
+   <button onclick="copiar('valoresEmulador')">COPIAR SENSI</button>
+  </div>
+  <div class="card">
+   <h3>⚙️ Recomendações PC</h3>
+   <p>• RAM: 8 GB ou mais, conforme o emulador.</p>
+   <p>• Resolução inicial: 1280 × 720.</p>
+   <p>• Fecha aplicações desnecessárias.</p>
+   <p>• Ajusta os gráficos ao desempenho do PC.</p>
+  </div>
+ </section>
+</div>
+<footer>© BTSENSI 💜</footer>
 
 <script>
+function mostrar(tipo){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(tipo).classList.add('active');
+ document.getElementById(tipo==='mobile'?'tabMobile':'tabEmulador').classList.add('active');
+}
+
+const modelos={
+ Samsung:['Galaxy A13','Galaxy A14','Galaxy A15','Galaxy A23','Galaxy A24','Galaxy A34','Galaxy A54','Galaxy S21','Galaxy S22','Galaxy S23','Galaxy S24'],
+ Apple:['iPhone 7 Plus','iPhone 8','iPhone X','iPhone XR','iPhone 11','iPhone 12','iPhone 13','iPhone 14','iPhone 15','iPhone 16'],
+ Xiaomi:['Redmi Note 10','Redmi Note 11','Redmi Note 12','Redmi Note 13','Poco X3','Poco X5','Poco X6','Xiaomi 12','Xiaomi 13'],
+ Redmi:['Redmi 9','Redmi 10','Redmi 12','Redmi 13','Redmi Note 12','Redmi Note 13'],
+ Infinix:['Hot 10','Hot 11','Hot 12','Hot 30','Hot 40','Hot 50','Note 12','Note 30','Note 40','GT 10 Pro'],
+ Tecno:['Camon 19','Camon 20','Camon 30','Spark 10','Spark 20','Spark 30','Pova 4','Pova 5','Pova 6'],
+ Huawei:['P30','P40','P50','Nova 9','Nova 10','Nova 11','Y9'],
+ Oppo:['A16','A17','A38','A58','Reno 8','Reno 10','Reno 11'],
+ Realme:['C25','C33','C35','C53','C55','Realme 10','Realme 11'],
+ Motorola:['Moto G20','Moto G30','Moto G50','Moto G60','Moto G84','Edge 30'],
+ Vivo:['Y21','Y22','Y27','Y36','V23','V25','V29'],
+ Itel:['A49','A58','A60','A70','P40'],
+ OnePlus:['OnePlus 8','OnePlus 9','OnePlus 10','OnePlus 11','OnePlus 12'],
+ 'Google Pixel':['Pixel 6','Pixel 7','Pixel 8','Pixel 9']
+};
+
+function carregarModelos(){
+ const lista=modelos[document.getElementById('marca').value];
+ document.getElementById('modelo').innerHTML=lista.map(x=>`<option>${x}</option>`).join('');
+}
+carregarModelos();
+
+function valores(min,max){
+ return Math.floor(Math.random()*(max-min+1))+min;
+}
+function mostrarValores(destino,perfil){
+ const campos=[
+ ['Geral',minmax(perfil,0)],
+ ['Ponto vermelho',minmax(perfil,1)],
+ ['Mira 2x',minmax(perfil,2)],
+ ['Mira 4x',minmax(perfil,3)],
+ ['Mira AWM',minmax(perfil,4)],
+ ['Câmera livre',minmax(perfil,5)]
+ ];
+ document.getElementById(destino).innerHTML=campos.map(([nome,[min,max]])=>
+ `<div class="value">${nome}<strong>${valores(min,max)}</strong></div>`
+ ).join('');
+}
+function minmax(perfil,i){
+ const mobile=[[150,200],[140,190],[130,180],[120,170],[30,75],[100,180]];
+ const emu=[[150,200],[140,190],[130,180],[120,170],[30,75],[100,180]];
+ return (perfil==='mobile'?mobile:emu)[i];
+}
+function gerarMobile(){
+ mostrarValores('valoresMobile','mobile');
+ document.getElementById('resultadoMobile').style.display='block';
+}
+function gerarEmulador(){
+ mostrarValores('valoresEmulador','emu');
+ document.getElementById('resultadoEmulador').style.display='block';
+}
 function alternar(tipo){
- const ativo = tipo === "capa"
-  ? document.getElementById("capaBtn")
-  : document.getElementById("otimizarBtn");
-
- const texto = tipo === "capa"
-  ? document.getElementById("capaTexto")
-  : document.getElementById("otimizarTexto");
-
- const ligado = ativo.textContent === "DESLIGADO";
- ativo.textContent = ligado ? "ATIVADO" : "DESLIGADO";
- texto.textContent = ligado ? "ATIVADO" : "DESLIGADO";
- ativo.className = ligado ? "on" : "off";
-
- if(tipo === "otimizar"){
-  document.getElementById("dicas").style.display =
-   ligado ? "block" : "none";
- }
+ const btn=document.getElementById(tipo==='capa'?'capaBtn':'pcBtn');
+ const texto=document.getElementById(tipo==='capa'?'capaTexto':'pcTexto');
+ const ligado=btn.textContent==='DESLIGADO';
+ btn.textContent=ligado?'ATIVADO':'DESLIGADO';
+ texto.textContent=btn.textContent;
+ btn.className=ligado?'on':'off';
+ if(tipo==='pc')document.getElementById('dicas').style.display=ligado?'block':'none';
 }
-
-function gerar(){
- const valores = {
-  geral: [170,190],
-  vermelho: [160,185],
-  mira2: [145,175],
-  mira4: [130,165],
-  awm: [35,70],
-  camera: [100,150]
- };
-
- for(const nome in valores){
-  const [min,max] = valores[nome];
-  document.getElementById(nome).textContent =
-   Math.floor(Math.random()*(max-min+1))+min;
- }
- document.getElementById("resultado").style.display="block";
-}
-
-function copiar(){
- const nomes = ["geral","vermelho","mira2","mira4","awm","camera"];
- const etiquetas = ["Geral","Ponto vermelho","Mira 2x","Mira 4x","Mira AWM","Câmera livre"];
- const texto = nomes.map((n,i)=>
-  etiquetas[i]+": "+document.getElementById(n).textContent
- ).join("\n");
-
+function copiar(id){
+ const texto=[...document.getElementById(id).querySelectorAll('.value')]
+ .map(x=>x.innerText).join('\n');
  if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(texto)
-   .then(()=>alert("Sensi copiada!"))
-   .catch(()=>alert("Não foi possível copiar. Seleciona os valores."));
- }else{
-  alert(texto);
- }
+  navigator.clipboard.writeText(texto).then(()=>alert('Sensi copiada!'))
+  .catch(()=>alert(texto));
+ }else alert(texto);
 }
 </script>
 </body>
 </html>
+
 
