@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTSENSI - Gerador de Sensibilidade</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090711;color:white;
+ font-family:Arial,sans-serif;padding:25px 15px;
+}
+main{max-width:520px;margin:auto}
+h1{text-align:center;color:#b66aff;font-size:38px}
+.subtitle{text-align:center;color:#c9b5e8}
+.panel{
+ background:#171124;border:1px solid #7735b9;
+ border-radius:16px;padding:22px;margin-top:20px;
+}
+label{display:block;margin:17px 0 8px;color:#d9b9ff}
+select,button{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #7540a8;font-size:16px;
+}
+select{background:#090711;color:white}
+button{
+ background:#922be8;color:white;font-weight:bold;
+ cursor:pointer;margin-top:18px;
+}
+button:hover{background:#ae55ff}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result div{
+ background:#251638;padding:14px;border-radius:10px;
+ text-align:center;
+}
+.result strong{display:block;color:#c88aff;font-size:25px;margin-top:8px}
+#resultado{display:none}
+small{color:#bda9d4;display:block;text-align:center;margin-top:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>BTSENSI</h1>
+<p class="subtitle">GERADOR DE SENSI ANDROID E iOS</p>
+
+<section class="panel">
+<label>Escolhe o teu sistema</label>
+<select id="sistema" onchange="carregarModelos()">
+<option value="Android">Android</option>
+<option value="iOS">iOS</option>
+</select>
+
+<label>Escolhe a marca</label>
+<select id="marca" onchange="carregarModelos()"></select>
+
+<label>Escolhe o teu telemóvel</label>
+<select id="modelo"></select>
+
+<button onclick="gerar()">GERAR SENSI</button>
+</section>
+
+<section class="panel" id="resultado">
+<h2 style="text-align:center;color:#c88aff">A TUA SENSI BTSENSI</h2>
+<div class="result">
+<div>Geral<strong id="geral"></strong></div>
+<div>Ponto vermelho<strong id="red"></strong></div>
+<div>Mira 2x<strong id="mira2"></strong></div>
+<div>Mira 4x<strong id="mira4"></strong></div>
+<div>Mira AWM<strong id="awm"></strong></div>
+<div>Câmara livre<strong id="livre"></strong></div>
+</div>
+<button onclick="copiar()">COPIAR SENSI</button>
+<small>Valores iniciais para testar e ajustar no jogo.</small>
+</section>
+</main>
+
+<script>
+const android={
+"Samsung":["Galaxy A03","Galaxy A04","Galaxy A05","Galaxy A10","Galaxy A12","Galaxy A13","Galaxy A14","Galaxy A15","Galaxy A20","Galaxy A21s","Galaxy A22","Galaxy A23","Galaxy A24","Galaxy A32","Galaxy A33","Galaxy A34","Galaxy A52","Galaxy A54","Galaxy S20","Galaxy S21","Galaxy S22","Galaxy S23"],
+"Tecno":["Spark 8","Spark 10","Spark 20","Camon 18","Camon 19","Camon 20","Camon 30","Pova 4","Pova 5","Pova 6"],
+"Infinix":["Hot 10","Hot 11","Hot 12","Hot 20","Hot 30","Hot 40","Note 10","Note 12","Note 30","Zero 20"],
+"Xiaomi":["Redmi 9","Redmi 10","Redmi 12","Redmi 13","Redmi Note 10","Redmi Note 11","Redmi Note 12","Redmi Note 13","Poco X3","Poco X5","Poco X6"],
+"Itel":["A23","A27","A49","A60","A70","S23"],
+"OPPO":["A16","A17","A18","A38","A54","A57","A78","Reno 8"],
+"Realme":["C11","C21","C25","C30","C33","C35","C55","Narzo 50"],
+"Motorola":["Moto E7","Moto E13","Moto G10","Moto G20","Moto G30","Moto G32","Moto G54"],
+"Vivo":["Y12","Y15","Y20","Y21","Y22","Y27","Y36"],
+"OnePlus":["Nord N10","Nord N20","Nord CE 2","Nord CE 3"]
+};
+const ios=[
+"iPhone 7 Plus","iPhone 8","iPhone 8 Plus","iPhone X",
+"iPhone XR","iPhone XS","iPhone XS Max","iPhone 11",
+"iPhone 11 Pro","iPhone 11 Pro Max","iPhone 12","iPhone 12 mini",
+"iPhone 12 Pro","iPhone 12 Pro Max","iPhone 13","iPhone 13 mini",
+"iPhone 13 Pro","iPhone 13 Pro Max","iPhone 14","iPhone 14 Plus",
+"iPhone 14 Pro","iPhone 14 Pro Max","iPhone 15","iPhone 15 Plus",
+"iPhone 15 Pro","iPhone 15 Pro Max","iPhone 16","iPhone 16 Plus",
+"iPhone 16 Pro","iPhone 16 Pro Max"
+];
+
+function carregarModelos(){
+ const sistema=document.getElementById("sistema").value;
+ const marca=document.getElementById("marca");
+ const modelo=document.getElementById("modelo");
+ marca.innerHTML="";
+ modelo.innerHTML="";
+ let marcas=sistema==="iOS"?{"Apple":ios}:android;
+ Object.keys(marcas).forEach(m=>{
+  marca.add(new Option(m,m));
+ });
+ preencher();
+}
+function preencher(){
+ const sistema=document.getElementById("sistema").value;
+ const marca=document.getElementById("marca").value;
+ const modelo=document.getElementById("modelo");
+ modelo.innerHTML="";
+ let lista=sistema==="iOS"?ios:android[marca];
+ lista.forEach(m=>modelo.add(new Option(m,m)));
+}
+document.getElementById("marca").addEventListener("change",preencher);
+let valores={};
+function gerar(){
+ const nome=document.getElementById("modelo").value;
+ if(!nome)return;
+ let soma=0;
+ for(let i=0;i<nome.length;i++)soma+=nome.charCodeAt(i)*(i+1);
+ let base=100+(soma%31);
+ valores={
+  "Geral":Math.min(200,base+25),
+  "Ponto vermelho":Math.min(200,base+12),
+  "Mira 2x":Math.min(200,base+5),
+  "Mira 4x":Math.max(50,base-5),
+  "Mira AWM":Math.max(30,base-48),
+  "Câmara livre":Math.min(200,base+8)
+ };
+ let ids=["geral","red","mira2","mira4","awm","livre"];
+ Object.values(valores).forEach((v,i)=>{
+  document.getElementById(ids[i]).textContent=v;
+ });
+ document.getElementById("resultado").style.display="block";
+}
+function copiar(){
+ const texto="BTSENSI\n"+
+ "Telemóvel: "+document.getElementById("modelo").value+"\n"+
+ Object.entries(valores).map(([k,v])=>k+": "+v).join("\n");
+ navigator.clipboard.writeText(texto).then(()=>{
+  alert("SENSI COPIADA COM SUCESSO!");
+ }).catch(()=>alert("Não foi possível copiar. Tenta novamente."));
+}
+carregarModelos();
+</script>
+</body>
+</html>
