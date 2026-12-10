@@ -1,134 +1,44 @@
 
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BTSENSI</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090611;color:white;font-family:Arial;padding:16px}
-header{text-align:center;padding:20px}
-.logo{font-size:38px;font-weight:bold;color:#bd75ff}
-header p{color:#cbb5df}
-.container{max-width:650px;margin:auto}
-.panel{background:#180e26;border:1px solid #7540a4;padding:18px;border-radius:15px;margin-bottom:16px}
-h2,h3{color:#d4a0ff;text-align:center}
-label{display:block;margin:13px 0 6px;color:#e5d5f5}
-input,select{width:100%;padding:13px;background:#30203f;color:white;border:1px solid #7540a4;border-radius:9px;font-size:16px}
-button{width:100%;padding:13px;border:0;border-radius:9px;background:#8c39cb;color:white;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer}
-button:hover{background:#a956e7}
-.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#261735;padding:12px;border-radius:10px;margin:12px 0}
-.toggle button{width:125px;margin:0}
-.off{background:#55465f}
-.on{background:#168c55}
-.result{display:none;margin-top:15px}
-.value{background:#30203f;padding:13px;border-radius:9px;margin:8px 0;display:flex;justify-content:space-between}
-small{color:#cbb5df}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">BT<span style="color:white">SENSI</span></div>
-<p>GERADOR DE SENSIBILIDADE PARA EMULADOR</p>
-</header>
+<div class="panel">
+  <h2>⚡ ATIVAR 120 FPS</h2>
 
-<main class="container">
-<section class="panel">
-<h2>CONFIGURAÇÃO</h2>
+  <label>Escolhe o dispositivo</label>
+  <select id="dispositivo120">
+    <option value="emulador">Emulador</option>
+    <option value="android">Android</option>
+    <option value="ios">iPhone / iOS</option>
+  </select>
 
-<label>Escolhe o teu emulador</label>
-<select id="emulador">
-<option>BlueStacks 5</option>
-<option>MSI App Player</option>
-<option>LDPlayer</option>
-</select>
+  <button onclick="ativar120()">ATIVAR 120 FPS</button>
 
-<label>DPI do emulador</label>
-<input id="dpiEmulador" type="number" placeholder="Ex: 240" min="1">
+  <p id="estado120" style="text-align:center;color:#d4a0ff">
+    120 FPS DESLIGADO
+  </p>
 
-<label>DPI do painel</label>
-<input id="dpiPainel" type="number" placeholder="Ex: 800" min="1">
-
-<div class="toggle">
-<strong>SÓ CAPA</strong>
-<button id="capa" class="off" onclick="alternar('capa')">DESLIGADO</button>
+  <p style="font-size:12px;color:#cbb5df">
+    A opção apresenta orientações de configuração.
+    Os 120 FPS dependem do suporte do dispositivo,
+    monitor, jogo e emulador.
+  </p>
 </div>
-
-<div class="toggle">
-<strong>OTIMIZAR PC</strong>
-<button id="otimizar" class="off" onclick="alternar('otimizar')">DESLIGADO</button>
-</div>
-
-<button onclick="gerar()">GERAR SENSI</button>
-</section>
-
-<section class="panel result" id="resultado">
-<h2>A TUA SENSI BTSENSI</h2>
-<div id="valores"></div>
-<button onclick="copiar()">COPIAR SENSI</button>
-</section>
-
-<section class="panel" id="dicas" style="display:none">
-<h3>RECOMENDAÇÕES PARA O PC</h3>
-<p>Fecha programas desnecessários e mantém os controladores atualizados.</p>
-<p>Usa as definições gráficas adequadas ao desempenho do teu computador.</p>
-</section>
-</main>
 
 <script>
-let estados={capa:false,otimizar:false};
-let sensi={};
+function ativar120(){
+ const dispositivo =
+ document.getElementById("dispositivo120").value;
 
-function alternar(tipo){
- estados[tipo]=!estados[tipo];
- const b=document.getElementById(tipo);
- b.textContent=estados[tipo]?"ATIVADO":"DESLIGADO";
- b.className=estados[tipo]?"on":"off";
- if(tipo==="otimizar"){
-  document.getElementById("dicas").style.display=estados[tipo]?"block":"none";
- }
-}
-
-function gerar(){
- const de=Number(document.getElementById("dpiEmulador").value);
- const dp=Number(document.getElementById("dpiPainel").value);
- if(de<=0||dp<=0){
-  alert("Preenche os dois campos de DPI com números válidos!");
-  return;
- }
- const em=document.getElementById("emulador").value;
- const base=Math.max(1,Math.min(100,Math.round(120+(de-240)*0.04+(dp-800)*0.015)));
- const variacao=em==="BlueStacks 5"?0:em==="MSI App Player"?3:6;
- const limitar=n=>Math.max(1,Math.min(200,n));
- sensi={
-  "Geral":limitar(base+variacao),
-  "Ponto vermelho":limitar(base+8+variacao),
-  "Mira 2x":limitar(base+4+variacao),
-  "Mira 4x":limitar(base-8+variacao),
-  "Mira AWM":limitar(base-20+variacao),
-  "Câmera livre":limitar(base+15+variacao)
+ const nomes = {
+  emulador:"Emulador",
+  android:"Android",
+  ios:"iPhone / iOS"
  };
- if(estados.capa){
-  sensi["Geral"]=limitar(sensi["Geral"]+5);
-  sensi["Ponto vermelho"]=limitar(sensi["Ponto vermelho"]+5);
- }
- let html="";
- for(const nome in sensi){
-  html+=`<div class="value"><span>${nome}</span><strong>${sensi[nome]}</strong></div>`;
- }
- document.getElementById("valores").innerHTML=html;
- document.getElementById("resultado").style.display="block";
-}
 
-function copiar(){
- let texto="BTSENSI\n";
- for(const nome in sensi)texto+=nome+": "+sensi[nome]+"\n";
- navigator.clipboard.writeText(texto).then(()=>alert("Sensi copiada!"));
+ document.getElementById("estado120").textContent =
+ "120 FPS SELECIONADO: " + nomes[dispositivo] +
+ ". Verifica se o teu dispositivo suporta 120 Hz e se o jogo permite 120 FPS.";
 }
 </script>
-</body>
-</html>
+
 
 
 
