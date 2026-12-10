@@ -5,270 +5,176 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BTSENSI</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  padding:20px;
-  background:#090611;
-  color:white;
-  font-family:Arial,sans-serif;
-}
+body{margin:0;padding:18px;background:#090611;color:white;font-family:Arial,sans-serif}
 .container{max-width:650px;margin:auto}
-header{text-align:center;padding:20px}
-.logo{
-  color:#c56aff;
-  font-size:38px;
-  font-weight:900;
-  text-shadow:0 0 18px #9d36ff;
-}
+header{text-align:center;padding:22px}
+.logo{color:#c56aff;font-size:42px;font-weight:900;text-shadow:0 0 18px #9d36ff}
 header p{color:#c9b5dc}
-.panel{
-  background:#171020;
-  border:1px solid #7132a0;
-  border-radius:16px;
-  padding:20px;
-  margin:18px 0;
-  box-shadow:0 0 15px #5c168533;
-}
+.panel{background:#171020;border:1px solid #7132a0;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 0 15px #5c168533}
 h2{color:#d69aff;text-align:center}
 label{display:block;margin:15px 0 7px;color:#e6d5f5}
-input,select{
-  width:100%;
-  padding:13px;
-  border-radius:9px;
-  border:1px solid #8144aa;
-  background:#0d0914;
-  color:white;
-  font-size:16px;
-}
-button{
-  width:100%;
-  padding:14px;
-  margin-top:16px;
-  border:0;
-  border-radius:10px;
-  background:linear-gradient(90deg,#7024b5,#bd54ff);
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:hover{filter:brightness(1.15)}
-.option{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:14px 0;
-}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #8144aa;background:#0d0914;color:white;font-size:16px}
+button{width:100%;padding:14px;margin-top:16px;border:0;border-radius:10px;background:linear-gradient(90deg,#7024b5,#bd54ff);color:white;font-size:16px;font-weight:bold;cursor:pointer}
+.option{display:flex;align-items:center;gap:10px;margin:14px 0}
 .option input{width:20px;height:20px}
-.result{
-  display:none;
-  margin-top:18px;
-  padding:15px;
-  background:#0d0914;
-  border:1px solid #8c43bd;
-  border-radius:12px;
-}
-.result p{
-  display:flex;
-  justify-content:space-between;
-  border-bottom:1px solid #342442;
-  padding:8px 0;
-}
+.option label{margin:0}
+.result{display:none;margin-top:18px;padding:15px;background:#0d0914;border:1px solid #8c43bd;border-radius:12px}
+.result p{display:flex;justify-content:space-between;border-bottom:1px solid #342442;padding:8px 0}
 .result strong{color:#d69aff}
-.note{font-size:13px;color:#bda9ca;line-height:1.5}
+.message{display:none;text-align:center;color:#d69aff;font-size:20px;font-weight:bold;margin-top:15px;padding:15px;background:#0d0914;border-radius:10px}
 footer{text-align:center;color:#907ca0;padding:20px}
 </style>
 </head>
-
 <body>
 <div class="container">
 
 <header>
-  <div class="logo">BT SENSI</div>
-  <p>GERADOR DE SENSIBILIDADE FREE FIRE</p>
+<div class="logo">BTSENSI</div>
+<p>GERADOR DE SENSIBILIDADE FREE FIRE</p>
 </header>
 
 <section class="panel">
-  <h2>GERAR SENSI</h2>
+<h2>GERAR SENSI</h2>
 
-  <label>Escolhe o teu emulador</label>
-  <select id="emulador">
-    <option value="BlueStacks 5">BlueStacks 5</option>
-    <option value="MSI App Player">MSI App Player</option>
-    <option value="LDPlayer">LDPlayer</option>
-  </select>
+<label>EMULADOR</label>
+<select id="emulador">
+<option>BlueStacks 5</option>
+<option>MSI App Player</option>
+<option>LDPlayer</option>
+</select>
 
-  <label>DPI do emulador</label>
-  <input id="dpiEmulador" type="number" min="100" max="1000" value="240">
+<label>DPI DO EMULADOR</label>
+<input id="dpiEmulador" type="number" value="240" min="100" max="1000">
 
-  <label>DPI do painel</label>
-  <input id="dpiPainel" type="number" min="100" max="1000" value="240">
+<label>DPI DO PAINEL</label>
+<input id="dpiPainel" type="number" value="240" min="100" max="1000">
 
-  <div class="option">
-    <input type="checkbox" id="soCapa">
-    <label for="soCapa">SÓ CAPA</label>
-  </div>
+<div class="option">
+<input type="checkbox" id="soCapa" onchange="mostrarMensagem(this.checked)">
+<label for="soCapa">SÓ CAPA</label>
+</div>
 
-  <div class="option">
-    <input type="checkbox" id="otimizar">
-    <label for="otimizar">OTIMIZAR PC</label>
-  </div>
+<div class="option">
+<input type="checkbox" id="otimizar" onchange="mostrarMensagem(this.checked)">
+<label for="otimizar">OTIMIZAR PC</label>
+</div>
 
-  <button onclick="gerarSensi()">GERAR SENSI</button>
+<div class="message" id="mensagem">Boa sorte no FF! 💜</div>
 
-  <div class="result" id="resultado">
-    <h2>A TUA SENSI</h2>
-    <p><span>Emulador</span><strong id="rEmulador"></strong></p>
-    <p><span>Geral</span><strong id="geral"></strong></p>
-    <p><span>Ponto vermelho</span><strong id="vermelho"></strong></p>
-    <p><span>Mira 2x</span><strong id="mira2"></strong></p>
-    <p><span>Mira 4x</span><strong id="mira4"></strong></p>
-    <p><span>Mira AWM</span><strong id="awm"></strong></p>
-    <p><span>Câmara livre</span><strong id="camera"></strong></p>
-    <p><span>DPI emulador</span><strong id="rDpiE"></strong></p>
-    <p><span>DPI painel</span><strong id="rDpiP"></strong></p>
-    <p id="otimizacaoInfo" style="display:none">Dica: fecha programas desnecessários e usa as definições gráficas adequadas ao teu PC.</p>
-    <button onclick="copiarSensi()">COPIAR SENSI</button>
-  </div>
+<button onclick="gerarSensi()">GERAR SENSI</button>
+
+<div class="result" id="resultado">
+<h2>A TUA SENSI</h2>
+<p><span>Emulador</span><strong id="rEmulador"></strong></p>
+<p><span>Geral</span><strong id="geral"></strong></p>
+<p><span>Ponto vermelho</span><strong id="vermelho"></strong></p>
+<p><span>Mira 2x</span><strong id="mira2"></strong></p>
+<p><span>Mira 4x</span><strong id="mira4"></strong></p>
+<p><span>Mira AWM</span><strong id="awm"></strong></p>
+<p><span>Câmara livre</span><strong id="camera"></strong></p>
+<p><span>DPI emulador</span><strong id="rDpiE"></strong></p>
+<p><span>DPI painel</span><strong id="rDpiP"></strong></p>
+<button onclick="copiarSensi()">COPIAR SENSI</button>
+</div>
 </section>
 
 <section class="panel">
-  <h2>⚡ ATIVAR 120 FPS</h2>
-  <p class="note">Escolhe o dispositivo para ver as recomendações de compatibilidade.</p>
-
-  <label>Dispositivo</label>
-  <select id="dispositivo120">
-    <option value="emulador">Emulador</option>
-    <option value="android">Android</option>
-    <option value="ios">iPhone / iOS</option>
-  </select>
-
-  <button onclick="ativar120()">ATIVAR 120 FPS</button>
-
-  <div class="result" id="resultado120">
-    <h2>RECOMENDAÇÕES</h2>
-    <p id="mensagem120"></p>
-    <p class="note">Esta opção não desbloqueia nem força 120 FPS. A taxa depende do suporte do dispositivo, ecrã, jogo e emulador.</p>
-  </div>
+<h2>MELHORAR O SEU PING</h2>
+<button onclick="melhorarPing()">ATIVAR</button>
+<div class="message" id="mensagemPing">Boa sorte no FF! 💜</div>
 </section>
 
-<footer>
-  BTSENSI © 2026 — Criado para a comunidade Free Fire
-</footer>
-
+<footer>BTSENSI © 2026</footer>
 </div>
 
 <script>
 function numero(min,max){
-  return Math.floor(Math.random()*(max-min+1))+min;
+ return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function mostrarMensagem(ativo){
+ document.getElementById("mensagem").style.display=
+ ativo?"block":"none";
 }
 
 function gerarSensi(){
-  const emulador=document.getElementById("emulador").value;
-  const dpiE=document.getElementById("dpiEmulador").value;
-  const dpiP=document.getElementById("dpiPainel").value;
-  const soCapa=document.getElementById("soCapa").checked;
-  const otimizar=document.getElementById("otimizar").checked;
+ const emulador=document.getElementById("emulador").value;
+ const dpiE=Number(document.getElementById("dpiEmulador").value);
+ const dpiP=Number(document.getElementById("dpiPainel").value);
+ const soCapa=document.getElementById("soCapa").checked;
 
-  if(!dpiE || !dpiP || dpiE<100 || dpiP<100){
-    alert("Introduz valores de DPI válidos.");
-    return;
-  }
+ if(!dpiE||!dpiP||dpiE<100||dpiP<100||dpiE>1000||dpiP>1000){
+  alert("DPI inválido!");
+  return;
+ }
 
-  let g=numero(170,200);
-  let v=numero(165,195);
-  let m2=numero(150,185);
-  let m4=numero(135,175);
-  let a=numero(90,140);
-  let c=numero(100,160);
+ let g=numero(170,200);
+ let v=numero(165,195);
+ let m2=numero(150,185);
+ let m4=numero(135,175);
+ let a=numero(90,140);
+ let c=numero(100,160);
 
-  if(soCapa){
-    g=numero(185,200);
-    v=numero(180,200);
-    m2=numero(165,190);
-  }
+ if(soCapa){
+  g=numero(185,200);
+  v=numero(180,200);
+  m2=numero(165,190);
+ }
 
-  document.getElementById("rEmulador").textContent=emulador;
-  document.getElementById("geral").textContent=g;
-  document.getElementById("vermelho").textContent=v;
-  document.getElementById("mira2").textContent=m2;
-  document.getElementById("mira4").textContent=m4;
-  document.getElementById("awm").textContent=a;
-  document.getElementById("camera").textContent=c;
-  document.getElementById("rDpiE").textContent=dpiE;
-  document.getElementById("rDpiP").textContent=dpiP;
+ const valores={
+  rEmulador:emulador,
+  geral:g,
+  vermelho:v,
+  mira2:m2,
+  mira4:m4,
+  awm:a,
+  camera:c,
+  rDpiE:dpiE,
+  rDpiP:dpiP
+ };
 
-  document.getElementById("otimizacaoInfo").style.display=
-    otimizar?"block":"none";
+ for(const id in valores){
+  document.getElementById(id).textContent=valores[id];
+ }
 
-  document.getElementById("resultado").style.display="block";
+ document.getElementById("resultado").style.display="block";
+}
+
+function melhorarPing(){
+ const el=document.getElementById("mensagemPing");
+ el.style.display=el.style.display==="block"?"none":"block";
 }
 
 function copiarSensi(){
-  const campos=[
-    "rEmulador","geral","vermelho","mira2",
-    "mira4","awm","camera","rDpiE","rDpiP"
-  ];
+ const nomes={
+  rEmulador:"Emulador",
+  geral:"Geral",
+  vermelho:"Ponto vermelho",
+  mira2:"Mira 2x",
+  mira4:"Mira 4x",
+  awm:"Mira AWM",
+  camera:"Câmara livre",
+  rDpiE:"DPI emulador",
+  rDpiP:"DPI painel"
+ };
 
-  let texto="BTSENSI\n";
-  campos.forEach(id=>{
-    const el=document.getElementById(id);
-    texto+=el.parentElement.innerText.replace(/\n/g,": ")+"\n";
-  });
+ let texto="BTSENSI\n";
+ for(const id in nomes){
+  texto+=nomes[id]+": "+document.getElementById(id).textContent+"\n";
+ }
 
+ if(navigator.clipboard){
   navigator.clipboard.writeText(texto)
-    .then(()=>alert("Sensi copiada!"))
-    .catch(()=>alert("Não foi possível copiar. Seleciona o resultado e copia manualmente."));
-}
-
-function ativar120(){
-  const dispositivo=document.getElementById("dispositivo120").value;
-  const mensagens={
-    emulador:"Confirma se o emulador e o monitor suportam 120 FPS. Consulta as definições de desempenho do emulador.",
-    android:"Confirma se o teu telemóvel e o ecrã suportam uma taxa de atualização de 120 Hz. Consulta as definições de ecrã e do jogo.",
-    ios:"Confirma se o modelo do iPhone e o jogo suportam uma taxa de atualização elevada. Nem todos os modelos suportam 120 Hz."
-  };
-
-  document.getElementById("mensagem120").textContent=mensagens[dispositivo];
-  document.getElementById("resultado120").style.display="block";
+   .then(()=>alert("Sensi copiada!"))
+   .catch(()=>alert("Não foi possível copiar."));
+ }else{
+  alert("Copia os valores manualmente.");
+ }
 }
 </script>
-
 </body>
 </html>
 
-
-<section class="panel">
-  <h2>📶 MELHORAR O SEU PING</h2>
-  <p class="note">
-    Dicas para ajudar a melhorar a estabilidade da tua ligação no Free Fire.
-  </p>
-
-  <button onclick="melhorarPing()">
-    ATIVAR MELHORAR PING
-  </button>
-
-  <div id="resultadoPing" class="result">
-    <h2>OTIMIZAÇÃO DE PING</h2>
-    <p>1. Usa uma ligação Wi-Fi estável.</p>
-    <p>2. Evita downloads enquanto jogas.</p>
-    <p>3. Fecha aplicações que usam internet.</p>
-    <p>4. Se possível, aproxima-te do router.</p>
-    <p>5. Escolhe a região de servidor adequada no jogo.</p>
-    <p class="note">
-      Estas dicas podem ajudar na estabilidade, mas não garantem redução do ping.
-    </p>
-  </div>
-</section>
-
-<script>
-function melhorarPing() {
-  const resultado = document.getElementById("resultadoPing");
-  resultado.style.display =
-    resultado.style.display === "block" ? "none" : "block";
-}
-</script>
 
