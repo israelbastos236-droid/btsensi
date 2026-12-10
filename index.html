@@ -241,3 +241,34 @@ function ativar120(){
 </html>
 
 
+<section class="panel">
+  <h2>📶 MELHORAR O SEU PING</h2>
+  <p class="note">
+    Dicas para ajudar a melhorar a estabilidade da tua ligação no Free Fire.
+  </p>
+
+  <button onclick="melhorarPing()">
+    ATIVAR MELHORAR PING
+  </button>
+
+  <div id="resultadoPing" class="result">
+    <h2>OTIMIZAÇÃO DE PING</h2>
+    <p>1. Usa uma ligação Wi-Fi estável.</p>
+    <p>2. Evita downloads enquanto jogas.</p>
+    <p>3. Fecha aplicações que usam internet.</p>
+    <p>4. Se possível, aproxima-te do router.</p>
+    <p>5. Escolhe a região de servidor adequada no jogo.</p>
+    <p class="note">
+      Estas dicas podem ajudar na estabilidade, mas não garantem redução do ping.
+    </p>
+  </div>
+</section>
+
+<script>
+function melhorarPing() {
+  const resultado = document.getElementById("resultadoPing");
+  resultado.style.display =
+    resultado.style.display === "block" ? "none" : "block";
+}
+</script>
+
