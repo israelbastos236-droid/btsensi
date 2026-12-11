@@ -1,180 +1,256 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BTSENSI</title>
+<title>BTSENSI PANEL</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:18px;background:#090611;color:white;font-family:Arial,sans-serif}
-.container{max-width:650px;margin:auto}
-header{text-align:center;padding:22px}
-.logo{color:#c56aff;font-size:42px;font-weight:900;text-shadow:0 0 18px #9d36ff}
-header p{color:#c9b5dc}
-.panel{background:#171020;border:1px solid #7132a0;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 0 15px #5c168533}
-h2{color:#d69aff;text-align:center}
-label{display:block;margin:15px 0 7px;color:#e6d5f5}
-input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #8144aa;background:#0d0914;color:white;font-size:16px}
-button{width:100%;padding:14px;margin-top:16px;border:0;border-radius:10px;background:linear-gradient(90deg,#7024b5,#bd54ff);color:white;font-size:16px;font-weight:bold;cursor:pointer}
-.option{display:flex;align-items:center;gap:10px;margin:14px 0}
-.option input{width:20px;height:20px}
-.option label{margin:0}
-.result{display:none;margin-top:18px;padding:15px;background:#0d0914;border:1px solid #8c43bd;border-radius:12px}
-.result p{display:flex;justify-content:space-between;border-bottom:1px solid #342442;padding:8px 0}
-.result strong{color:#d69aff}
-.message{display:none;text-align:center;color:#d69aff;font-size:20px;font-weight:bold;margin-top:15px;padding:15px;background:#0d0914;border-radius:10px}
-footer{text-align:center;color:#907ca0;padding:20px}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #080611;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.painel {
+    max-width: 450px;
+    margin: auto;
+    padding: 22px;
+    background: #130d20;
+    border: 1px solid #7926bd;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #6415a655;
+}
+
+.logo {
+    text-align: center;
+    color: #bd65ff;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #c77aff;
+    font-size: 16px;
+    border-bottom: 1px solid #42205c;
+    padding-bottom: 10px;
+    margin-top: 25px;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #292035;
+    font-size: 14px;
+}
+
+.switch {
+    position: relative;
+    width: 48px;
+    height: 25px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #39313f;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.switch input:checked + .slider {
+    background: #a43cff;
+    box-shadow: 0 0 12px #a43cff;
+}
+
+.switch input:checked + .slider:before {
+    transform: translateX(23px);
+}
+
+.mensagem {
+    display: none;
+    text-align: center;
+    color: #d9a5ff;
+    font-weight: bold;
+    margin-top: 22px;
+}
+
+.botao {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7520bd, #bd50ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao:hover {
+    opacity: .85;
+}
+
+.rodape {
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    margin-top: 20px;
+}
 </style>
 </head>
+
 <body>
-<div class="container">
 
-<header>
-<div class="logo">BTSENSI</div>
-<p>GERADOR DE SENSIBILIDADE FREE FIRE</p>
-</header>
+<div class="painel">
 
-<section class="panel">
-<h2>GERAR SENSI</h2>
+    <div class="logo">BTSENSI</div>
+    <div class="subtitulo">PAINEL DE MIRA E DESEMPENHO</div>
 
-<label>EMULADOR</label>
-<select id="emulador">
-<option>BlueStacks 5</option>
-<option>MSI App Player</option>
-<option>LDPlayer</option>
-</select>
+    <h3>🎯 MELHORAR A MIRA</h3>
 
-<label>DPI DO EMULADOR</label>
-<input id="dpiEmulador" type="number" value="240" min="100" max="1000">
+    <div class="opcao">
+        <span>Mira Clean</span>
+        <label class="switch">
+            <input type="checkbox" class="ativacao">
+            <span class="slider"></span>
+        </label>
+    </div>
 
-<label>DPI DO PAINEL</label>
-<input id="dpiPainel" type="number" value="240" min="100" max="1000">
+    <div class="opcao">
+        <span>Precisão da mira</span>
+        <label class="switch">
+            <input type="checkbox" class="ativacao">
+            <span class="slider"></span>
+        </label>
+    </div>
 
-<div class="option">
-<input type="checkbox" id="soCapa" onchange="mostrarMensagem(this.checked)">
-<label for="soCapa">SÓ CAPA</label>
-</div>
+    <div class="opcao">
+        <span>Controle de sensibilidade</span>
+        <label class="switch">
+            <input type="checkbox" class="ativacao">
+            <span class="slider"></span>
+        </label>
+    </div>
 
-<div class="option">
-<input type="checkbox" id="otimizar" onchange="mostrarMensagem(this.checked)">
-<label for="otimizar">OTIMIZAR PC</label>
-</div>
+    <div class="opcao">
+        <span>Estabilidade da mira</span>
+        <label class="switch">
+            <input type="checkbox" class="ativacao">
+            <span class="slider"></span>
+        </label>
+    </div>
 
-<div class="message" id="mensagem">Boa sorte no FF! 💜</div>
+    <div class="opcao">
+        <span>Ajuste de ponto vermelho</span>
+        <label class="switch">
+            <input type="checkbox" class="ativacao">
+            <span class="slider"></span>
+        </label>
+    </div>
 
-<button onclick="gerarSensi()">GERAR SENSI</button>
+    <h3>⚡ MELHORAR O DESEMPENHO</h3>
 
-<div class="result" id="resultado">
-<h2>A TUA SENSI</h2>
-<p><span>Emulador</span><strong id="rEmulador"></strong></p>
-<p><span>Geral</span><strong id="geral"></strong></p>
-<p><span>Ponto vermelho</span><strong id="vermelho"></strong></p>
-<p><span>Mira 2x</span><strong id="mira2"></strong></p>
-<p><span>Mira 4x</span><strong id="mira4"></strong></p>
-<p><span>Mira AWM</span><strong id="awm"></strong></p>
-<p><span>Câmara livre</span><strong id="camera"></strong></p>
-<p><span>DPI emulador</span><strong id="rDpiE"></strong></p>
-<p><span>DPI painel</span><strong id="rDpiP"></strong></p>
-<button onclick="copiarSensi()">COPIAR SENSI</button>
-</div>
-</section>
+    <div class="opcao">
+        <span>Modo desempenho</span>
+        <label class="switch">
+            <input type="checkbox" class="ativacao">
+            <span class="slider"></span>
+        </label>
+    </div>
 
-<section class="panel">
-<h2>MELHORAR O SEU PING</h2>
-<button onclick="melhorarPing()">ATIVAR</button>
-<div class="message" id="mensagemPing">Boa sorte no FF! 💜</div>
-</section>
+    <div class="opcao">
+        <span>Otimização de FPS</span>
+        <label class="switch">
+            <input type="checkbox" class="ativacao">
+            <span class="slider"></span>
+        </label>
+    </div>
 
-<footer>BTSENSI © 2026</footer>
+    <div class="opcao">
+        <span>Redução de travamentos</span>
+        <label class="switch">
+            <input type="checkbox" class="ativacao">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="opcao">
+        <span>Estabilidade do jogo</span>
+        <label class="switch">
+            <input type="checkbox" class="ativacao">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <button class="botao" onclick="desativarTodas()">
+        DESATIVAR TODAS
+    </button>
+
+    <div class="mensagem" id="mensagem">
+        Boa sorte no FF! 💜
+    </div>
+
+    <div class="rodape">
+        BTSENSI PANEL © 2026
+    </div>
+
 </div>
 
 <script>
-function numero(min,max){
- return Math.floor(Math.random()*(max-min+1))+min;
+const opcoes = document.querySelectorAll(".ativacao");
+const mensagem = document.getElementById("mensagem");
+
+function atualizarMensagem() {
+    const algumaAtiva = Array.from(opcoes).some(opcao => opcao.checked);
+    mensagem.style.display = algumaAtiva ? "block" : "none";
 }
 
-function mostrarMensagem(ativo){
- document.getElementById("mensagem").style.display=
- ativo?"block":"none";
-}
+opcoes.forEach(opcao => {
+    opcao.addEventListener("change", atualizarMensagem);
+});
 
-function gerarSensi(){
- const emulador=document.getElementById("emulador").value;
- const dpiE=Number(document.getElementById("dpiEmulador").value);
- const dpiP=Number(document.getElementById("dpiPainel").value);
- const soCapa=document.getElementById("soCapa").checked;
+function desativarTodas() {
+    opcoes.forEach(opcao => {
+        opcao.checked = false;
+    });
 
- if(!dpiE||!dpiP||dpiE<100||dpiP<100||dpiE>1000||dpiP>1000){
-  alert("DPI inválido!");
-  return;
- }
-
- let g=numero(170,200);
- let v=numero(165,195);
- let m2=numero(150,185);
- let m4=numero(135,175);
- let a=numero(90,140);
- let c=numero(100,160);
-
- if(soCapa){
-  g=numero(185,200);
-  v=numero(180,200);
-  m2=numero(165,190);
- }
-
- const valores={
-  rEmulador:emulador,
-  geral:g,
-  vermelho:v,
-  mira2:m2,
-  mira4:m4,
-  awm:a,
-  camera:c,
-  rDpiE:dpiE,
-  rDpiP:dpiP
- };
-
- for(const id in valores){
-  document.getElementById(id).textContent=valores[id];
- }
-
- document.getElementById("resultado").style.display="block";
-}
-
-function melhorarPing(){
- const el=document.getElementById("mensagemPing");
- el.style.display=el.style.display==="block"?"none":"block";
-}
-
-function copiarSensi(){
- const nomes={
-  rEmulador:"Emulador",
-  geral:"Geral",
-  vermelho:"Ponto vermelho",
-  mira2:"Mira 2x",
-  mira4:"Mira 4x",
-  awm:"Mira AWM",
-  camera:"Câmara livre",
-  rDpiE:"DPI emulador",
-  rDpiP:"DPI painel"
- };
-
- let texto="BTSENSI\n";
- for(const id in nomes){
-  texto+=nomes[id]+": "+document.getElementById(id).textContent+"\n";
- }
-
- if(navigator.clipboard){
-  navigator.clipboard.writeText(texto)
-   .then(()=>alert("Sensi copiada!"))
-   .catch(()=>alert("Não foi possível copiar."));
- }else{
-  alert("Copia os valores manualmente.");
- }
+    atualizarMensagem();
 }
 </script>
+
 </body>
 </html>
-
-
