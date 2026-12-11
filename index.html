@@ -1,146 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090512">
-<title>BTSENSI PANEL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080510">
+<title>BTSENSI X PANEL</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090512;color:white;
+ margin:0;background:#080510;color:white;
  font-family:Arial,sans-serif;
- min-height:100vh;
 }
-button,select,input{font:inherit}
+button,select{font:inherit}
 button{cursor:pointer}
 
 .welcome{
- min-height:100vh;
- display:flex;
- justify-content:center;
- align-items:center;
- text-align:center;
- padding:25px;
- background:
- radial-gradient(ellipse at center,#45116b 0%,#170b28 42%,#090512 78%);
+ min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+ text-align:center;padding:20px;
+ background:radial-gradient(circle,#491078,#170b25 48%,#080510);
 }
-.welcome-content{max-width:600px;width:100%}
-.welcome-logo{
- font-size:clamp(48px,10vw,85px);
- font-weight:900;
- color:#d69aff;
- text-shadow:0 0 30px #a33cff;
- letter-spacing:4px;
+.wlogo{
+ font-size:65px;font-weight:1000;
+ color:#d69aff;text-shadow:0 0 30px #a53aff;
 }
-.welcome h2{
- font-size:clamp(20px,4vw,30px);
- letter-spacing:2px;
-}
-.welcome p{color:#c6b6d2}
-.enter{
- margin-top:25px;padding:16px 40px;
- border:0;border-radius:12px;
+.welcome h2{letter-spacing:3px}
+.enter,.btn{
+ border:0;border-radius:9px;padding:14px;
+ background:linear-gradient(90deg,#7620c2,#c34cff);
  color:white;font-weight:bold;
- background:linear-gradient(90deg,#7623bd,#c04cff);
- box-shadow:0 0 22px #9d35e9;
 }
+.enter{padding:17px 35px;margin-top:20px}
 .hidden{display:none!important}
 
 .panel{
- width:min(100% - 28px,650px);
- margin:25px auto;
- padding:23px;
- border-radius:20px;
- background:#160e22;
- border:1px solid #8434bd;
- box-shadow:0 0 30px #7926b533;
+ width:min(94%,620px);margin:22px auto;
+ padding:22px;background:#140d20;
+ border:1px solid #873bc0;border-radius:18px;
+ box-shadow:0 0 30px #8429bd44;
 }
-.header{text-align:center}
-.logo{font-size:36px;font-weight:900;color:#c77aff}
-.subtitle{font-size:11px;color:#aaa;letter-spacing:2px}
-.section{
- margin-top:25px;
- color:#ca83ff;
- font-size:15px;
- border-bottom:1px solid #49265f;
- padding-bottom:10px;
+.logo{text-align:center;font-size:36px;
+ font-weight:1000;color:#ce8aff}
+.sub{text-align:center;color:#aaa;font-size:11px;
+ letter-spacing:2px;margin-bottom:20px}
+.status{
+ text-align:center;color:#caffd8;
+ background:#10251b;padding:10px;
+ border:1px solid #236c40;border-radius:8px;
+ font-size:12px;
 }
+h3{color:#c77aff;font-size:14px;
+ border-bottom:1px solid #4c2861;
+ padding-bottom:10px;margin-top:25px}
 .option{
  display:flex;justify-content:space-between;
- align-items:center;gap:12px;
- padding:13px 0;
- border-bottom:1px solid #30223c;
- font-size:14px;
+ align-items:center;padding:13px 0;
+ border-bottom:1px solid #30213c;font-size:14px;
 }
 input[type=checkbox]{
- width:20px;height:20px;
- accent-color:#b34bff;
+ width:20px;height:20px;accent-color:#bc54ff;
 }
 select{
  width:100%;padding:13px;
- background:#241631;color:white;
- border:1px solid #7437a0;border-radius:9px;
+ border-radius:8px;background:#251632;
+ border:1px solid #7439a0;color:white;
 }
-.range{margin:18px 0}
-.range label{display:flex;justify-content:space-between}
-input[type=range]{
- width:100%;accent-color:#b34bff;margin-top:12px;
-}
-.value{color:#d69aff;font-weight:bold}
-.btn{
- width:100%;padding:14px;margin-top:12px;
- border:0;border-radius:10px;
- color:white;font-weight:bold;
- background:linear-gradient(90deg,#7623bd,#c04cff);
-}
-.secondary{background:#30203e;border:1px solid #8041ad}
+.btn{width:100%;margin-top:12px}
+.secondary{background:#30203e;border:1px solid #8140ac}
 .result{
- display:none;background:#241631;
- border:1px solid #7437a0;
- border-radius:12px;padding:16px;
- margin-top:18px;line-height:2;
+ display:none;margin-top:18px;padding:15px;
+ background:#241631;border-radius:10px;
+ border:1px solid #7639a3;line-height:2;
 }
-.note{font-size:11px;color:#aaa;line-height:1.6}
+.small{font-size:11px;color:#aaa;line-height:1.6}
 </style>
 </head>
 
 <body>
 
-<!-- TELA DE BOAS-VINDAS -->
 <section class="welcome" id="welcome">
- <div class="welcome-content">
-  <div class="welcome-logo">BTSENSI</div>
-  <h2>SEJA BEM-VINDO!</h2>
-  <p>O TEU PAINEL DE MIRA E DESEMPENHO</p>
+ <div>
+  <div class="wlogo">BTSENSI X</div>
+  <h2>SEJA BEM-VINDO AO PAINEL</h2>
+  <p>PRECISÃO • MIRA CLEAN • DESEMPENHO</p>
   <button class="enter" onclick="entrar()">ENTRAR NO PAINEL</button>
  </div>
 </section>
 
-<!-- PAINEL -->
 <main class="panel hidden" id="painel">
 
- <header class="header">
-  <div class="logo">BTSENSI</div>
-  <div class="subtitle">MIRA CLEAN • PRECISÃO • DESEMPENHO</div>
- </header>
+ <div class="logo">BTSENSI X</div>
+ <div class="sub">FREE FIRE GAMING PANEL</div>
 
- <div class="section">EMULADOR</div>
- <select id="emulador">
-  <option>BlueStacks 5</option>
-  <option>MSI App Player</option>
-  <option>LDPlayer</option>
+ <div class="status" id="status">● PAINEL PRONTO</div>
+
+ <h3>MODO DE JOGO</h3>
+ <select id="modo">
+  <option>FREE FIRE NORMAL</option>
+  <option>FREE FIRE MAX</option>
  </select>
 
- <div class="section">MELHORAR A MIRA</div>
+ <h3>MODO DE ATIVAÇÃO</h3>
+ <div class="option">Ativar painel BTSENSI
+  <input type="checkbox" id="ativar">
+ </div>
+ <div class="option">Modo visual de injeção
+  <input type="checkbox" id="visual">
+ </div>
+
+ <h3>🎯 MIRA CLEAN</h3>
 
  <div class="option">Mira Clean
   <input type="checkbox" id="clean">
  </div>
  <div class="option">Anti-tremedeira
-  <input type="checkbox" id="suave">
+  <input type="checkbox" id="tremor">
  </div>
  <div class="option">Precisão vermelha
   <input type="checkbox" id="vermelha">
@@ -149,28 +124,10 @@ input[type=range]{
   <input type="checkbox" id="arrasto">
  </div>
  <div class="option">Estabilidade da mira
-  <input type="checkbox" id="estavel">
+  <input type="checkbox" id="estabilidade">
  </div>
 
- <div class="section">CONTROLO DO RATO</div>
-
- <div class="range">
-  <label>Força do arrasto
-   <span class="value" id="forcaValor">5/10</span>
-  </label>
-  <input type="range" id="forca" min="1" max="10" value="5"
-   oninput="atualizarBarras()">
- </div>
-
- <div class="range">
-  <label>Controlo e suavidade
-   <span class="value" id="suavidadeValor">7/10</span>
-  </label>
-  <input type="range" id="suavidade" min="1" max="10" value="7"
-   oninput="atualizarBarras()">
- </div>
-
- <div class="section">DESEMPENHO DO JOGO</div>
+ <h3>⚡ DESEMPENHO</h3>
 
  <div class="option">Modo desempenho
   <input type="checkbox" id="desempenho">
@@ -179,143 +136,118 @@ input[type=range]{
   <input type="checkbox" id="fps">
  </div>
  <div class="option">Redução de travamentos
-  <input type="checkbox" id="travas">
+  <input type="checkbox" id="travamentos">
  </div>
  <div class="option">Estabilidade do jogo
   <input type="checkbox" id="jogo">
  </div>
 
- <button class="btn" onclick="gerar()">APLICAR PERFIL BTSENSI</button>
- <button class="btn secondary" onclick="copiar()">COPIAR CONFIGURAÇÕES</button>
- <button class="btn secondary" onclick="limpar()">REINICIAR PAINEL</button>
+ <h3>CONFIGURAÇÕES DE MIRA</h3>
+
+ <label>Força do arrasto</label>
+ <input type="range" id="forca" min="1" max="10" value="5">
+
+ <br><br>
+ <label>Controlo da mira</label>
+ <input type="range" id="controlo" min="1" max="10" value="7">
+
+ <button class="btn" onclick="aplicar()">ATIVAR BTSENSI</button>
+ <button class="btn secondary" onclick="gerar()">GERAR CONFIGURAÇÃO</button>
+ <button class="btn secondary" onclick="copiar()">COPIAR CONFIGURAÇÃO</button>
+ <button class="btn secondary" onclick="resetar()">DESATIVAR TUDO</button>
 
  <div class="result" id="resultado"></div>
 
- <p class="note">
- Os valores gerados são sugestões para configurar manualmente
- no Free Fire. Os controlos do painel não alteram diretamente
- o rato, a mira ou o FPS do computador.
+ <p class="small">
+ BTSENSI X: perfis de sensibilidade e sugestões de configuração.
+ Não injeta código no jogo nem altera automaticamente a mira,
+ o FPS ou o computador.
  </p>
+
 </main>
 
 <script>
-let perfil="";
+let configuracao="";
 
 function entrar(){
  document.getElementById("welcome").classList.add("hidden");
  document.getElementById("painel").classList.remove("hidden");
 }
 
-function atualizarBarras(){
- document.getElementById("forcaValor").textContent=
- document.getElementById("forca").value+"/10";
+function aplicar(){
+ const ativo=document.getElementById("ativar").checked;
+ const visual=document.getElementById("visual").checked;
 
- document.getElementById("suavidadeValor").textContent=
- document.getElementById("suavidade").value+"/10";
+ document.getElementById("status").textContent=
+ ativo ? (visual ? "● PAINEL VISUAL ATIVADO" : "● BTSENSI ATIVADA")
+ : "● PAINEL PRONTO";
 }
 
 function gerar(){
- const ligado=id=>document.getElementById(id).checked;
-
+ const marcado=id=>document.getElementById(id).checked;
  const forca=Number(document.getElementById("forca").value);
- const suavidade=Number(document.getElementById("suavidade").value);
+ const controlo=Number(document.getElementById("controlo").value);
 
- // Perfil inicial de teste
- let geral=145;
- let vermelho=140;
- let dois=130;
- let quatro=120;
- let awm=50;
- let livre=100;
+ let geral=145, vermelho=140, dois=130, quatro=120;
+ let awm=50, livre=100;
 
- // Arrasto forte: reduz a sensibilidade para evitar
- // um perfil excessivamente rápido.
- geral-= (forca-5)*3;
- vermelho-= (forca-5)*4;
+ if(marcado("clean")){geral-=5;vermelho-=5}
+ if(marcado("tremor")){geral-=4;vermelho-=4}
+ if(marcado("vermelha")){vermelho+=4}
+ if(marcado("arrasto")){geral-=3;vermelho-=3}
+ if(marcado("estabilidade")){dois-=4;quatro-=4}
 
- // Mais controlo e suavidade
- geral-= (suavidade-5)*2;
- vermelho-= (suavidade-5)*2;
- dois-= (suavidade-5);
- quatro-= (suavidade-5);
-
- if(ligado("clean")){
-  geral-=4;
-  vermelho-=5;
- }
- if(ligado("suave")){
-  geral-=5;
-  vermelho-=5;
- }
- if(ligado("vermelha")){
-  vermelho+=3;
- }
- if(ligado("arrasto")){
-  geral-=3;
-  vermelho-=3;
- }
- if(ligado("estavel")){
-  dois-=4;
-  quatro-=4;
- }
+ geral-= (forca-5)*2;
+ vermelho-= (forca-5)*3;
+ geral-= (controlo-5)*2;
+ vermelho-= (controlo-5)*2;
 
  const limitar=n=>Math.max(0,Math.min(200,Math.round(n)));
-
- const emulador=document.getElementById("emulador").value;
 
  const valores={
   "Geral":limitar(geral),
   "Ponto vermelho":limitar(vermelho),
   "Mira 2x":limitar(dois),
   "Mira 4x":limitar(quatro),
-  "Mira AWM":limitar(awm),
-  "Câmara livre":limitar(livre)
+  "Mira AWM":awm,
+  "Câmara livre":livre
  };
 
- perfil="BTSENSI - "+emulador+"\n"+
- Object.entries(valores).map(([k,v])=>k+": "+v).join("\n")+
- "\nForça do arrasto: "+forca+"/10"+
- "\nControlo: "+suavidade+"/10";
+ configuracao="BTSENSI X\n"+
+ Object.entries(valores).map(([k,v])=>k+": "+v).join("\n");
 
- let html="<b>PERFIL BTSENSI</b><br>";
- html+="Emulador: "+emulador+"<br><hr>";
-
+ let html="<b>CONFIGURAÇÃO BTSENSI</b><br>";
  for(const [nome,valor] of Object.entries(valores)){
   html+=nome+": <b>"+valor+"</b><br>";
  }
+ html+="<hr>Perfil criado para teste. Ajusta os valores conforme a resposta da tua mira.";
 
- html+="<hr>Força do arrasto: "+forca+"/10<br>";
- html+="Controlo e suavidade: "+suavidade+"/10";
-
- document.getElementById("resultado").innerHTML=html;
- document.getElementById("resultado").style.display="block";
+ const r=document.getElementById("resultado");
+ r.innerHTML=html;
+ r.style.display="block";
 }
 
 function copiar(){
- if(!perfil){
-  alert("Gera primeiro o teu perfil!");
+ if(!configuracao){
+  alert("Gera primeiro a configuração!");
   return;
  }
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(perfil)
-   .then(()=>alert("Perfil copiado!"));
- }else{
-  alert("O teu navegador não permitiu copiar automaticamente.");
- }
+ navigator.clipboard.writeText(configuracao)
+ .then(()=>alert("Configuração copiada!"))
+ .catch(()=>alert("Não foi possível copiar automaticamente."));
 }
 
-function limpar(){
+function resetar(){
  document.querySelectorAll('input[type=checkbox]')
  .forEach(x=>x.checked=false);
-
  document.getElementById("forca").value=5;
- document.getElementById("suavidade").value=7;
- atualizarBarras();
-
+ document.getElementById("controlo").value=7;
  document.getElementById("resultado").style.display="none";
- perfil="";
+ configuracao="";
+ aplicar();
 }
 </script>
+
 </body>
 </html>
 
