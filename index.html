@@ -10,7 +10,7 @@
 body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
 header{padding:20px;background:#111;border-bottom:2px solid #ff1744}
 header h1{color:#ff1744;margin:0}
-header p{color:#aaa;margin-bottom:0}
+header p{color:#aaa}
 .container{display:flex;min-height:100vh}
 nav{width:220px;background:#101010;padding:20px}
 nav button{display:block;width:100%;margin:10px 0;padding:13px;background:#1b1b1b;color:white;border:1px solid #333;border-radius:8px;text-align:left;cursor:pointer}
@@ -23,15 +23,21 @@ h2{color:#ff1744}
 h3{margin-top:0}
 input,select{width:100%;padding:11px;margin:8px 0;background:#222;color:white;border:1px solid #444;border-radius:7px}
 input[type=range]{padding:0}
-.action{padding:11px 16px;border:0;border-radius:7px;background:#ff1744;color:white;font-weight:bold;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:#ff1744;cursor:pointer}
+.action{padding:11px 16px;border:0;border-radius:7px;background:#ff1744;color:white;font-weight:bold;cursor:pointer;margin:4px}
 .action:hover{background:#d50032}
-.toggle{padding:10px 15px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;background:#555;color:white}
-.toggle.on{background:#00a859;color:white}
+.profile-option{display:flex;align-items:center;gap:12px;background:#202020;padding:13px;border:1px solid #383838;border-radius:9px;margin:10px 0;cursor:pointer}
+.profile-option input{width:20px;height:20px;margin:0;flex-shrink:0}
+.profile-option span{font-weight:bold}
 .status{font-size:13px;color:#aaa;margin-top:8px}
+.enabled{color:#00df86}
+.disabled{color:#ff6262}
 .value{color:#ff1744;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .profile{background:#222;padding:12px;border-radius:8px;margin:8px 0}
 .small{font-size:12px;color:#aaa}
+.control{margin-top:12px;padding-top:10px;border-top:1px solid #333}
+.control:has(input:disabled){opacity:.55}
 @media(max-width:700px){
 .container{display:block}
 nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
@@ -44,7 +50,7 @@ main{padding:12px}
 <body>
 
 <header>
-<h1> BTSENSI PRO</h1>
+<h1>BTSENSI PRO</h1>
 <p>Painel de Sensibilidade e Desempenho</p>
 </header>
 
@@ -82,9 +88,11 @@ main{padding:12px}
 
 <div class="card">
 <h3>Bem-vindo ao BTSENSI PRO</h3>
-<p>Controla as tuas configurações, gera sensibilidades e guarda os teus perfis.</p>
+<p>Ativa os teus perfis e configura o teu painel.</p>
 </div>
 </section>
+
+<!-- AIM PRO -->
 
 <section id="aim" class="section">
 <h2>BTSENSI AIM PRO</h2>
@@ -92,34 +100,55 @@ main{padding:12px}
 <div class="grid">
 
 <div class="card">
-<h3>Mira Clean</h3>
-<button class="toggle" id="cleanBtn" onclick="toggleFeature('clean')">DESATIVADO</button>
-<p class="status" id="cleanStatus">Função desligada</p>
+<label class="profile-option">
+<input type="checkbox" id="cleanCheck">
+<span>Perfil Mira Clean</span>
+</label>
+<p class="status" id="cleanStatus">DESATIVADO</p>
+
+<div class="control">
+<label>Valor Mira Clean</label>
 <input type="range" id="clean" min="0" max="200" value="100" disabled>
 <p>Valor: <span class="value" id="cleanV">100</span></p>
 </div>
+</div>
 
 <div class="card">
-<h3>Red Dot</h3>
-<button class="toggle" id="redBtn" onclick="toggleFeature('red')">DESATIVADO</button>
-<p class="status" id="redStatus">Função desligada</p>
+<label class="profile-option">
+<input type="checkbox" id="redCheck">
+<span>Perfil Red Dot</span>
+</label>
+<p class="status" id="redStatus">DESATIVADO</p>
+
+<div class="control">
+<label>Valor Red Dot</label>
 <input type="range" id="red" min="0" max="200" value="100" disabled>
 <p>Valor: <span class="value" id="redV">100</span></p>
 </div>
-
-<div class="card">
-<h3>Drag Headshot</h3>
-<button class="toggle" id="dragBtn" onclick="toggleFeature('drag')">DESATIVADO</button>
-<p class="status" id="dragStatus">Função desligada</p>
-<input type="range" id="drag" min="0" max="200" value="100" disabled>
-<p>Valor: <span class="value" id="dragV">100</span></p>
 </div>
 
 <div class="card">
-<h3>Mouse Control</h3>
-<button class="toggle" id="mouseBtn" onclick="toggleFeature('mouse')">DESATIVADO</button>
-<p class="status" id="mouseStatus">Função desligada</p>
+<label class="profile-option">
+<input type="checkbox" id="dragCheck">
+<span>Perfil Drag Headshot</span>
+</label>
+<p class="status" id="dragStatus">DESATIVADO</p>
 
+<div class="control">
+<label>Valor Drag Headshot</label>
+<input type="range" id="drag" min="0" max="200" value="100" disabled>
+<p>Valor: <span class="value" id="dragV">100</span></p>
+</div>
+</div>
+
+<div class="card">
+<label class="profile-option">
+<input type="checkbox" id="mouseCheck">
+<span>Perfil Mouse Control</span>
+</label>
+<p class="status" id="mouseStatus">DESATIVADO</p>
+
+<div class="control">
 <label>Mouse X</label>
 <input type="range" id="mouseX" min="0" max="200" value="100" disabled>
 <p>Valor X: <span class="value" id="mouseXv">100</span></p>
@@ -127,6 +156,7 @@ main{padding:12px}
 <label>Mouse Y</label>
 <input type="range" id="mouseY" min="0" max="200" value="100" disabled>
 <p>Valor Y: <span class="value" id="mouseYv">100</span></p>
+</div>
 </div>
 
 </div>
@@ -136,6 +166,8 @@ main{padding:12px}
 <button class="action" onclick="restoreAim()">RESTAURAR</button>
 </div>
 </section>
+
+<!-- GERADOR -->
 
 <section id="generator" class="section">
 <h2>GERAR SENSIBILIDADE</h2>
@@ -159,47 +191,79 @@ main{padding:12px}
 <button class="action" onclick="generateSensi()">GERAR SENSI</button>
 
 <div id="values"></div>
+
 <button class="action" id="saveGenerated" style="display:none" onclick="saveProfile()">GUARDAR PERFIL</button>
 </div>
 </section>
+
+<!-- PERFIS -->
 
 <section id="profiles" class="section">
 <h2>PERFIS GUARDADOS</h2>
 <div class="card" id="savedList">Ainda não tens perfis guardados.</div>
 </section>
 
+<!-- PC BOOST -->
+
 <section id="boost" class="section">
 <h2>BTSENSI PC BOOST</h2>
 
 <div class="grid">
+
 <div class="card">
-<h3>RAM Clean</h3>
-<p>Abre o Gestor de Tarefas para veres os programas em execução.</p>
-<button class="action" onclick="openTaskManager()">ABRIR GESTOR</button>
+<label class="profile-option">
+<input type="checkbox" id="ramCheck">
+<span>Perfil RAM Clean</span>
+</label>
+<p class="status" id="ramStatus">DESATIVADO</p>
+<p>Ajuda a identificar programas que estão a consumir memória.</p>
+<button class="action" onclick="openTaskManager()">ABRIR GESTOR DE TAREFAS</button>
 </div>
 
 <div class="card">
-<h3>Game Mode</h3>
-<p>Abre as definições do Modo de Jogo do Windows.</p>
-<button class="action" onclick="openGameMode()">ATIVAR MODO DE JOGO</button>
+<label class="profile-option">
+<input type="checkbox" id="gameCheck">
+<span>Perfil Game Mode</span>
+</label>
+<p class="status" id="gameStatus">DESATIVADO</p>
+<p>Acede às definições do Modo de Jogo do Windows.</p>
+<button class="action" onclick="openGameMode()">ABRIR MODO DE JOGO</button>
 </div>
 
 <div class="card">
-<h3>Live Mode</h3>
-<p>Prepara o PC para uma transmissão.</p>
-<button class="action" onclick="alert('Fecha programas desnecessários e verifica a ligação à internet antes da live.')">PREPARAR LIVE</button>
+<label class="profile-option">
+<input type="checkbox" id="liveCheck">
+<span>Perfil Live Mode</span>
+</label>
+<p class="status" id="liveStatus">DESATIVADO</p>
+<p>Prepara o computador para transmissões.</p>
+<button class="action" onclick="prepareLive()">PREPARAR LIVE</button>
 </div>
 
 <div class="card">
-<h3>FPS Monitor</h3>
+<label class="profile-option">
+<input type="checkbox" id="fpsCheck">
+<span>Perfil FPS Monitor</span>
+</label>
+<p class="status" id="fpsStatus">DESATIVADO</p>
 <p>FPS estimados deste painel:</p>
 <h2 id="fps2">--</h2>
 </div>
 
 <div class="card">
-<h3>GPU Monitor</h3>
-<p id="gpu2">A verificar compatibilidade do navegador...</p>
+<label class="profile-option">
+<input type="checkbox" id="gpuCheck">
+<span>Perfil GPU Monitor</span>
+</label>
+<p class="status" id="gpuStatus">DESATIVADO</p>
+<p id="gpu2">Verificação de compatibilidade do navegador.</p>
 </div>
+
+</div>
+
+<div class="card">
+<button class="action" onclick="saveBoost()">GUARDAR CONFIGURAÇÕES PC BOOST</button>
+<button class="action" onclick="restoreBoost()">RESTAURAR PC BOOST</button>
 </div>
 </section>
 
@@ -214,28 +278,36 @@ function showPage(id){
  $(id).classList.add('active');
 }
 
-const features = {
- clean:{button:'cleanBtn',status:'cleanStatus',inputs:['clean']},
- red:{button:'redBtn',status:'redStatus',inputs:['red']},
- drag:{button:'dragBtn',status:'dragStatus',inputs:['drag']},
- mouse:{button:'mouseBtn',status:'mouseStatus',inputs:['mouseX','mouseY']}
+/* AIM PRO */
+
+const aimProfiles = {
+ clean:{check:'cleanCheck',status:'cleanStatus',inputs:['clean']},
+ red:{check:'redCheck',status:'redStatus',inputs:['red']},
+ drag:{check:'dragCheck',status:'dragStatus',inputs:['drag']},
+ mouse:{check:'mouseCheck',status:'mouseStatus',inputs:['mouseX','mouseY']}
 };
 
-function toggleFeature(name){
- const f=features[name];
- const button=$(f.button);
- const enabled=!button.classList.contains('on');
+function updateAimProfile(name){
+ const p=aimProfiles[name];
+ const enabled=$(p.check).checked;
 
- button.classList.toggle('on',enabled);
- button.textContent=enabled?'ATIVADO':'DESATIVADO';
- $(f.status).textContent=enabled?'Função ativada':'Função desligada';
+ $(p.status).textContent=enabled?'ATIVADO':'DESATIVADO';
+ $(p.status).className='status '+(enabled?'enabled':'disabled');
 
- f.inputs.forEach(id=>$(id).disabled=!enabled);
+ p.inputs.forEach(id=>{
+  $(id).disabled=!enabled;
+ });
  saveAim();
 }
 
+Object.keys(aimProfiles).forEach(name=>{
+ $(aimProfiles[name].check).addEventListener('change',()=>updateAimProfile(name));
+});
+
 function updateValue(id,output){
- $(id).addEventListener('input',()=>$(output).textContent=$(id).value);
+ $(id).addEventListener('input',()=>{
+  $(output).textContent=$(id).value;
+ });
 }
 
 updateValue('clean','cleanV');
@@ -246,35 +318,81 @@ updateValue('mouseY','mouseYv');
 
 function saveAim(){
  const data={};
- Object.keys(features).forEach(name=>{
-  const f=features[name];
+
+ Object.keys(aimProfiles).forEach(name=>{
+  const p=aimProfiles[name];
   data[name]={
-   enabled:$(f.button).classList.contains('on'),
-   values:f.inputs.map(id=>$(id).value)
+   enabled:$(p.check).checked,
+   values:p.inputs.map(id=>$(id).value)
   };
  });
+
  localStorage.setItem('btsensiAim',JSON.stringify(data));
 }
 
 function restoreAim(){
  const data=JSON.parse(localStorage.getItem('btsensiAim')||'null');
 
- Object.keys(features).forEach(name=>{
-  const f=features[name];
+ Object.keys(aimProfiles).forEach(name=>{
+  const p=aimProfiles[name];
   const saved=data&&data[name];
-  const enabled=saved?saved.enabled:false;
 
-  $(f.button).classList.toggle('on',enabled);
-  $(f.button).textContent=enabled?'ATIVADO':'DESATIVADO';
-  $(f.status).textContent=enabled?'Função ativada':'Função desligada';
+  $(p.check).checked=saved?saved.enabled:false;
 
-  f.inputs.forEach((id,index)=>{
-   $(id).disabled=!enabled;
+  p.inputs.forEach((id,index)=>{
    $(id).value=saved?saved.values[index]:100;
-   $(id+'v').textContent=$(id).value;
+   $(id+'V').textContent=$(id).value;
   });
+
+  updateAimProfile(name);
  });
 }
+
+/* PC BOOST */
+
+const boostProfiles={
+ ram:{check:'ramCheck',status:'ramStatus'},
+ game:{check:'gameCheck',status:'gameStatus'},
+ live:{check:'liveCheck',status:'liveStatus'},
+ fps:{check:'fpsCheck',status:'fpsStatus'},
+ gpu:{check:'gpuCheck',status:'gpuStatus'}
+};
+
+function updateBoostProfile(name){
+ const p=boostProfiles[name];
+ const enabled=$(p.check).checked;
+
+ $(p.status).textContent=enabled?'ATIVADO':'DESATIVADO';
+ $(p.status).className='status '+(enabled?'enabled':'disabled');
+
+ saveBoost();
+}
+
+Object.keys(boostProfiles).forEach(name=>{
+ $(boostProfiles[name].check).addEventListener('change',()=>updateBoostProfile(name));
+});
+
+function saveBoost(){
+ const data={};
+
+ Object.keys(boostProfiles).forEach(name=>{
+  data[name]=$(boostProfiles[name].check).checked;
+ });
+
+ localStorage.setItem('btsensiBoost',JSON.stringify(data));
+}
+
+function restoreBoost(){
+ const data=JSON.parse(localStorage.getItem('btsensiBoost')||'null');
+
+ Object.keys(boostProfiles).forEach(name=>{
+  const p=boostProfiles[name];
+  $(p.check).checked=data?!!data[name]:false;
+  updateBoostProfile(name);
+ });
+}
+
+/* GERADOR */
 
 function generateSensi(){
  const device=$('device').value;
@@ -288,6 +406,7 @@ function generateSensi(){
  if(style==='Controlo')base-=15;
 
  const variation=()=>Math.floor(Math.random()*13)-6;
+
  const result={
   'Geral':base+variation(),
   'Ponto vermelho':base-5+variation(),
@@ -311,6 +430,7 @@ function saveProfile(){
  if(!window.generatedProfile)return;
 
  const profiles=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
+
  profiles.push({
   ...window.generatedProfile,
   date:new Date().toLocaleString()
@@ -318,11 +438,13 @@ function saveProfile(){
 
  localStorage.setItem('btsensiProfiles',JSON.stringify(profiles));
  updateProfiles();
+
  alert('Perfil guardado!');
 }
 
 function updateProfiles(){
  const profiles=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
+
  $('profileCount').textContent=profiles.length;
 
  if(!profiles.length){
@@ -346,34 +468,54 @@ function deleteProfile(index){
  updateProfiles();
 }
 
+/* PC BOOST AÇÕES */
+
 function openTaskManager(){
- window.open('ms-settings:','_self');
- alert('Também podes abrir o Gestor de Tarefas com Ctrl + Shift + Esc.');
+ alert('No Windows, utiliza Ctrl + Shift + Esc para abrir o Gestor de Tarefas.');
 }
 
 function openGameMode(){
- window.open('ms-settings:gaming-gamemode','_self');
+ window.location.href='ms-settings:gaming-gamemode';
 }
 
+function prepareLive(){
+ alert('Antes da live, verifica a internet, o microfone e fecha programas que não vais utilizar.');
+}
+
+/* FPS DO PAINEL */
+
 let last=performance.now(),frames=0;
+
 function fpsLoop(now){
  frames++;
+
  if(now-last>=1000){
   $('fps').textContent=frames;
   $('fps2').textContent=frames;
   frames=0;
   last=now;
  }
+
  requestAnimationFrame(fpsLoop);
 }
+
 requestAnimationFrame(fpsLoop);
 
+/* GPU */
+
 const gpuSupported=!!navigator.gpu;
-$('gpu').textContent=gpuSupported?'Compatível com WebGPU':'WebGPU não disponível';
-$('gpu2').textContent=gpuSupported?'O navegador suporta WebGPU.':'O navegador não disponibiliza WebGPU.';
+
+$('gpu').textContent=gpuSupported?'WebGPU disponível':'WebGPU não disponível';
+$('gpu2').textContent=gpuSupported?
+ 'O navegador suporta WebGPU.':
+ 'O navegador não disponibiliza WebGPU.';
+
+/* INICIAR */
 
 restoreAim();
+restoreBoost();
 updateProfiles();
+
 </script>
 
 </body>
