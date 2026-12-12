@@ -1,334 +1,216 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="BTSENSI PRO — perfis de sensibilidade e ferramentas para jogadores.">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>BTSENSI PRO</title>
 <style>
-:root{--red:#ff2638;--bg:#080808;--panel:#141414;--muted:#aaa;--white:#f7f7f7}
+:root{--red:#ff2638;--bg:#080808;--panel:#121212}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top right,#31070c 0,transparent 35%),var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(10px);z-index:2}
-.logo{font-weight:1000;font-size:25px;letter-spacing:1px}
-.logo span{color:var(--red)}
-.badge{font-size:11px;border:1px solid var(--red);color:var(--red);padding:5px 9px;border-radius:20px}
-main{max-width:1050px;margin:auto;padding:24px 16px 60px}
-.hero{padding:28px 22px;border:1px solid #452027;border-radius:18px;background:linear-gradient(120deg,#1c090c,#111 60%,#25070b);box-shadow:0 12px 40px #000}
-h1{font-size:clamp(28px,6vw,48px);margin:0 0 8px}
-.red{color:var(--red)}
-p{color:#c5c5c5;line-height:1.5}
-.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
-button,.btn{background:var(--red);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
-.tab{background:#202020;border:1px solid #333}
-.tab.active{background:var(--red);border-color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid #303030;border-radius:15px;padding:18px;margin-bottom:14px}
-label{display:block;margin:12px 0 6px;color:#ddd;font-weight:700}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.side{width:245px;background:#0d0d0d;border-right:1px solid #292929;padding:22px 15px;position:fixed;inset:0 auto 0 0}
+.brand{font-size:25px;font-weight:1000;margin:5px 10px 28px}
+.brand span,.red{color:var(--red)}
+.nav button{width:100%;text-align:left;background:transparent;color:#ccc;border:1px solid transparent;padding:13px;margin:4px 0;border-radius:9px;font-weight:bold}
+.nav button.active,.nav button:hover{background:#281014;border-color:#63202a;color:white}
+.main{margin-left:245px;width:calc(100% - 245px);padding:25px}
+.hero{background:linear-gradient(115deg,#25080d,#111,#1d080b);border:1px solid #54202a;padding:25px;border-radius:16px;margin-bottom:18px}
+h1{font-size:clamp(25px,4vw,40px)}
+p{color:#bbb;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#171717,#101010);border:1px solid #292929;border-radius:13px;padding:17px;margin-bottom:14px}
+.metric{font-size:30px;font-weight:900;color:var(--red);margin:9px 0}
+button,.btn{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;background:var(--red);color:white;font-weight:bold}
+.secondary{background:#242424;border:1px solid #444}
+label{display:block;color:#ddd;font-weight:bold;margin:12px 0 6px}
 input,select{width:100%;accent-color:var(--red)}
-select{padding:11px;background:#222;color:white;border:1px solid #444;border-radius:8px}
-.value{float:right;color:var(--red)}
-.result{font-size:19px;font-weight:900;color:white;padding:12px;background:#090909;border-radius:9px;margin:8px 0}
-.small{font-size:12px;color:var(--muted)}
-.hidden{display:none}
-.saved{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #333;padding:10px 0}
-footer{text-align:center;color:#777;font-size:12px;padding:20px}
+select{background:#202020;color:white;border:1px solid #444;padding:10px;border-radius:7px}
+.hide{display:none!important}
+.result{background:#080808;border:1px solid #292929;border-radius:8px;padding:12px;margin:8px 0;font-weight:bold}
+.small{font-size:12px;color:#999}
+.profile{padding:10px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;gap:8px}
+.notice{border-left:3px solid var(--red);padding:9px 12px;background:#1b1012;color:#bbb;font-size:13px}
+@media(max-width:760px){
+.layout{display:block}
+.side{position:relative;width:100%;height:auto;padding:12px}
+.brand{margin:4px 8px 12px}
+.nav{display:flex;overflow:auto;gap:5px}
+.nav button{white-space:nowrap;width:auto;margin:0;padding:10px}
+.main{margin:0;width:100%;padding:15px}
+}
 </style>
 </head>
 <body>
 
-<header>
-<div class="logo">BT<span>SENSI</span> <span style="font-size:12px">PRO</span></div>
-<div class="badge">APP • ANDROID + PC</div>
-</header>
+<div class="layout">
+<aside class="side">
+<div class="brand">BT<span>SENSI</span><small style="font-size:11px"> PRO</small></div>
+<div class="nav">
+<button class="active" data-page="home">⌂ Dashboard</button>
+<button data-page="aim">◎ BTSENSI AIM PRO</button>
+<button data-page="boost">⚡ BTSENSI PC BOOST</button>
+<button data-page="generator">✦ Gerar Sensi</button>
+<button data-page="saved">▣ Perfis guardados</button>
+</div>
+</aside>
 
-<main>
+<main class="main">
+<div style="display:flex;justify-content:space-between;margin-bottom:22px">
+<div><b>Painel de controlo</b><div class="small">BTSENSI PRO • Central de desempenho</div></div>
+<span class="red">● SISTEMA ONLINE</span>
+</div>
 
-<section class="hero">
-<h1>A tua mira. <span class="red">A tua configuração.</span></h1>
-<p>Cria, guarda e organiza perfis de sensibilidade para testar manualmente no Free Fire.</p>
-<button onclick="showTab('gerador')">GERAR SENSI</button>
-</section>
-
-<nav class="tabs">
-<button class="tab active" id="t-gerador" onclick="showTab('gerador')">Gerador</button>
-<button class="tab" id="t-aim" onclick="showTab('aim')">AIM PRO</button>
-<button class="tab" id="t-pc" onclick="showTab('pc')">PC BOOST</button>
-<button class="tab" id="t-guardados" onclick="showTab('guardados')">Guardados</button>
-</nav>
-
-<section id="gerador">
-<div class="card">
-<h2>Gerador de sensibilidade</h2>
+<section id="home" class="page">
+<div class="hero">
+<h1>DOMINA A TUA <span class="red">SENSIBILIDADE</span></h1>
+<p>Configura os teus perfis e prepara a tua sessão.</p>
+<button onclick="go('generator')">GERAR SENSI AGORA</button>
+</div>
 
 <div class="grid">
-<div>
+<div class="card"><div class="small">FPS DO PAINEL</div><div class="metric" id="fps">--</div><div class="small">Fluidez da interface BTSENSI</div></div>
+<div class="card"><div class="small">ESTADO DA GPU</div><div class="metric" id="gpu">A verificar</div><div class="small">Suporte gráfico do navegador</div></div>
+<div class="card"><div class="small">PERFIS GUARDADOS</div><div class="metric" id="profileCount">0</div></div>
+<div class="card"><div class="small">MODO DE JOGO</div><div class="metric">PRONTO</div></div>
+</div>
+</section>
+
+<section id="aim" class="page hide">
+<div class="hero"><h1>BTSENSI <span class="red">AIM PRO</span></h1><p>Configura e organiza os teus perfis de mira.</p></div>
+<div class="grid">
+<div class="card"><h3>Mira Clean</h3><p>Referência para experimentar movimentos mais suaves.</p><label>Intensidade <b id="cleanV">50</b></label><input id="clean" type="range" min="1" max="100" value="50" oninput="cleanV.textContent=this.value"></div>
+<div class="card"><h3>Red Dot</h3><p>Ajuste manual para procurar estabilidade.</p><label>Controlo <b id="redV">55</b></label><input id="red" type="range" min="1" max="100" value="55" oninput="redV.textContent=this.value"></div>
+<div class="card"><h3>Drag Headshot</h3><p>Preferência para treino de arrasto.</p><label>Resposta <b id="dragV">60</b></label><input id="drag" type="range" min="1" max="100" value="60" oninput="dragV.textContent=this.value"></div>
+</div>
+<div class="card">
+<h3>Mouse Control X / Y</h3>
+<label>Eixo X <b id="mouseXv">50</b></label><input id="mouseX" type="range" min="1" max="100" value="50" oninput="mouseXv.textContent=this.value">
+<label>Eixo Y <b id="mouseYv">50</b></label><input id="mouseY" type="range" min="1" max="100" value="50" oninput="mouseYv.textContent=this.value">
+<button onclick="saveAim()">GUARDAR CONFIGURAÇÃO</button>
+<button class="secondary" onclick="restoreAim()">RESTAURAR</button>
+</div>
+</section>
+
+<section id="boost" class="page hide">
+<div class="hero"><h1>BTSENSI <span class="red">PC BOOST</span></h1><p>Central de preparação do PC.</p></div>
+<div class="grid">
+<div class="card"><h3>RAM Clean</h3><p>Fecha manualmente programas desnecessários no Gestor de Tarefas.</p><button onclick="alert('Usa Ctrl + Shift + Esc para abrir o Gestor de Tarefas.')">COMO LIBERTAR RAM</button></div>
+<div class="card"><h3>Game Mode</h3><p>Definições do Modo de Jogo Windows.</p><a class="btn" href="ms-settings:gaming-gamemode">ATIVAR</a></div>
+<div class="card"><h3>Live Mode</h3><label><input type="checkbox" style="width:auto"> Fechar aplicações desnecessárias</label><label><input type="checkbox" style="width:auto"> Verificar internet</label><label><input type="checkbox" style="width:auto"> Testar áudio e OBS</label></div>
+<div class="card"><h3>FPS Monitor</h3><div class="metric" id="fps2">-- FPS</div><p class="small">FPS desta página, não do Free Fire.</p></div>
+<div class="card"><h3>GPU Monitor</h3><div class="metric" id="gpu2">A verificar</div><p class="small">Deteta suporte do navegador, não utilização real da GPU.</p></div>
+<div class="card"><h3>Restore</h3><button class="secondary" onclick="restoreAim()">RESTAURAR CONFIGURAÇÕES</button></div>
+</div>
+</section>
+
+<section id="generator" class="page hide">
+<div class="hero"><h1>GERAR <span class="red">SENSI</span></h1></div>
+<div class="card">
 <label>Dispositivo</label>
-<select id="device">
-<option>Android</option>
-<option>iPhone / iOS</option>
-<option>PC — BlueStacks</option>
-<option>PC — LDPlayer</option>
-</select>
-</div>
-
-<div>
-<label>Estilo de jogo</label>
-<select id="style">
-<option value="equilibrado">Equilibrado</option>
-<option value="rapido">Movimento rápido</option>
-<option value="controlado">Mais controlo</option>
-</select>
-</div>
-</div>
-
-<button onclick="generate()">GERAR PERFIL</button>
-
-<div id="generated" class="hidden">
-<h3 class="red">O teu perfil</h3>
-<div id="values"></div>
-<button onclick="saveProfile()">GUARDAR PERFIL</button>
-</div>
-
-<p class="small">
-Os valores são sugestões para testar. Ajusta dentro do Free Fire;
-nenhum perfil garante headshots ou elimina o tremor da mira.
-</p>
+<select id="device"><option>Android</option><option>iPhone / iOS</option><option>PC — BlueStacks</option><option>PC — LDPlayer</option></select>
+<label>Estilo</label>
+<select id="style"><option value="balanced">Equilibrado</option><option value="fast">Rápido</option><option value="control">Controlo</option></select>
+<button onclick="generate()">GERAR SENSI</button>
+<div id="generated" class="hide"><h3>Resultado</h3><div id="values"></div><button onclick="saveProfile()">GUARDAR PERFIL</button></div>
 </div>
 </section>
 
-<section id="aim" class="hidden">
-<div class="card">
-<h2>BTSENSI <span class="red">AIM PRO</span></h2>
-
-<p>
-Guarda preferências de sensibilidade do rato para consulta.
-Estes controlos não alteram diretamente o rato nem o Free Fire.
-</p>
-
-<div class="grid">
-<div>
-<label>Mouse X <span class="value" id="xv">50</span></label>
-<input type="range" min="1" max="100" value="50"
-oninput="xv.textContent=this.value">
-</div>
-
-<div>
-<label>Mouse Y <span class="value" id="yv">50</span></label>
-<input type="range" min="1" max="100" value="50"
-oninput="yv.textContent=this.value">
-</div>
-</div>
-
-<div class="grid">
-<div>
-<label>Mira Clean</label>
-<p>Testa movimentos suaves e pequenos ajustes.</p>
-</div>
-
-<div>
-<label>Red Dot</label>
-<p>Experimenta reduzir gradualmente a sensibilidade se a mira parecer instável.</p>
-</div>
-
-<div>
-<label>Drag Headshot</label>
-<p>Treina o arrasto em modo de treino, sem automatizações.</p>
-</div>
-</div>
-</div>
+<section id="saved" class="page hide">
+<div class="hero"><h1>PERFIS <span class="red">GUARDADOS</span></h1></div>
+<div class="card" id="savedList">Ainda não existem perfis.</div>
 </section>
 
-<section id="pc" class="hidden">
-<div class="card">
-<h2>BTSENSI <span class="red">PC BOOST</span></h2>
-
-<p>
-Ferramentas e orientações seguras para preparar o Windows.
-A app não fecha processos nem limpa RAM automaticamente.
-</p>
-
-<div class="grid">
-
-<div class="card">
-<h3>Game Mode</h3>
-<p>Abre as definições do Modo de Jogo do Windows.</p>
-<a class="btn" href="ms-settings:gaming-gamemode">ABRIR DEFINIÇÕES</a>
-</div>
-
-<div class="card">
-<h3>RAM Clean</h3>
-<p>
-Fecha manualmente programas que não estás a usar.
-Guarda o teu trabalho antes de fechar qualquer aplicação.
-</p>
-</div>
-
-<div class="card">
-<h3>Live Mode</h3>
-<p>
-Antes de transmitir, fecha separadores desnecessários
-e confirma que tens espaço livre.
-</p>
-</div>
-
-<div class="card">
-<h3>FPS / GPU</h3>
-<p>
-Usa o contador do próprio jogo/emulador ou ferramentas
-oficiais do Windows e do fabricante da placa gráfica.
-</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<section id="guardados" class="hidden">
-<div class="card">
-<h2>Perfis guardados</h2>
-<div id="savedList">
-<p class="small">Ainda não guardaste nenhum perfil.</p>
-</div>
-</div>
-</section>
-
+<div class="notice">BTSENSI é um painel independente. Não injeta código no Free Fire nem mede os FPS reais do jogo.</div>
 </main>
-
-<footer>
-BTSENSI PRO • Ferramenta independente de perfis.
-Não modifica nem injeta código no Free Fire.
-</footer>
+</div>
 
 <script>
 let current=null;
 
-function showTab(name){
-['gerador','aim','pc','guardados'].forEach(id=>{
-document.getElementById(id).classList.toggle('hidden',id!==name);
-document.getElementById('t-'+id).classList.toggle('active',id===name);
-});
+function go(id){
+document.querySelectorAll('.page').forEach(x=>x.classList.add('hide'));
+document.getElementById(id).classList.remove('hide');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
 }
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+
+function getProfiles(){return JSON.parse(localStorage.getItem('btsensiProfiles')||'[]')}
 
 function generate(){
-
-const device=document.getElementById('device').value;
-const style=document.getElementById('style').value;
-
-const base=
-style==='rapido'
-?{g:190,r:185,a:180,b:175,awm:110,cam:160}
-:style==='controlado'
-?{g:150,r:145,a:135,b:125,awm:85,cam:120}
-:{g:170,r:165,a:155,b:145,awm:95,cam:140};
-
-if(device.includes('PC')){
-base.g-=10;
-base.r-=10;
-}
-
-if(device.includes('iPhone')){
-base.g+=5;
-base.r+=5;
-}
-
-current={
-device,
-style,
-values:base,
-name:device+' • '+style
-};
-
-document.getElementById('values').innerHTML=
-Object.entries(base).map(([k,v])=>
-`<div class="result">
-${({g:'Geral',r:'Ponto vermelho',a:'Mira 2x',b:'Mira 4x',awm:'Mira AWM',cam:'Câmara livre'})[k]}
-<span class="red">${v}</span>
-</div>`
-).join('');
-
-document.getElementById('generated').classList.remove('hidden');
+let d=device.value,s=style.value;
+let v=s==='fast'?[190,185,175,165,105,155]:s==='control'?[150,145,130,120,80,115]:[170,165,155,145,95,135];
+if(d.includes('PC'))v=v.map((n,i)=>i<2?n-10:n);
+if(d.includes('iPhone'))v=v.map((n,i)=>i<2?n+5:n);
+current={name:d+' • '+s,device:d,values:v,id:Date.now()};
+let labels=['Geral','Ponto vermelho','Mira 2x','Mira 4x','Mira AWM','Câmara livre'];
+values.innerHTML=v.map((n,i)=>`<div class="result">${labels[i]} <span class="red" style="float:right">${n}</span></div>`).join('');
+generated.classList.remove('hide');
 }
 
 function saveProfile(){
-
 if(!current)return;
-
-let arr=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
-
-arr.unshift({...current,id:Date.now()});
-
-localStorage.setItem('btsensiProfiles',JSON.stringify(arr));
-
-renderSaved();
-
-alert('Perfil guardado neste dispositivo!');
+let a=getProfiles();a.unshift(current);
+localStorage.setItem('btsensiProfiles',JSON.stringify(a));
+refresh();alert('Perfil guardado!');
 }
 
 function renderSaved(){
-
-let arr=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
-
-let box=document.getElementById('savedList');
-
-box.innerHTML=arr.length
-?arr.map(p=>`
-<div class="saved">
-<span>
-<b>${p.name}</b><br>
-<small>${p.device}</small>
-</span>
-<button onclick="loadProfile(${p.id})">VER</button>
-<button onclick="deleteProfile(${p.id})">APAGAR</button>
-</div>
-`).join('')
-:'<p class="small">Ainda não guardaste nenhum perfil.</p>';
+let a=getProfiles();
+savedList.innerHTML=a.length?a.map(p=>`<div class="profile"><span>${p.name}</span><button onclick="viewProfile(${p.id})">VER</button><button class="secondary" onclick="removeProfile(${p.id})">APAGAR</button></div>`).join(''):'Ainda não existem perfis.';
 }
 
-function loadProfile(id){
-
-let p=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]')
-.find(x=>x.id===id);
-
-if(!p)return;
-
-current=p;
-
-document.getElementById('values').innerHTML=
-Object.entries(p.values).map(([k,v])=>
-`<div class="result">
-${k.toUpperCase()}
-<span class="red">${v}</span>
-</div>`
-).join('');
-
-document.getElementById('generated').classList.remove('hidden');
-
-showTab('gerador');
+function viewProfile(id){
+let p=getProfiles().find(x=>x.id===id);if(!p)return;
+current=p;go('generator');generated.classList.remove('hide');
+let labels=['Geral','Ponto vermelho','Mira 2x','Mira 4x','Mira AWM','Câmara livre'];
+values.innerHTML=p.values.map((n,i)=>`<div class="result">${labels[i]} <span class="red">${n}</span></div>`).join('');
 }
 
-function deleteProfile(id){
+function removeProfile(id){
+localStorage.setItem('btsensiProfiles',JSON.stringify(getProfiles().filter(p=>p.id!==id)));
+refresh();
+}
 
-let arr=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]')
-.filter(x=>x.id!==id);
-
-localStorage.setItem('btsensiProfiles',JSON.stringify(arr));
-
+function refresh(){
+profileCount.textContent=getProfiles().length;
 renderSaved();
 }
 
-if('serviceWorker' in navigator){
-window.addEventListener('load',()=>
-navigator.serviceWorker.register('./sw.js').catch(()=>{})
-);
+function saveAim(){
+let a={clean:clean.value,red:red.value,drag:drag.value,x:mouseX.value,y:mouseY.value};
+localStorage.setItem('btsensiAim',JSON.stringify(a));
+alert('Configuração guardada!');
 }
 
-renderSaved();
+function restoreAim(){
+let a=JSON.parse(localStorage.getItem('btsensiAim')||'null')||{clean:50,red:55,drag:60,x:50,y:50};
+clean.value=a.clean;cleanV.textContent=a.clean;
+red.value=a.red;redV.textContent=a.red;
+drag.value=a.drag;dragV.textContent=a.drag;
+mouseX.value=a.x;mouseXv.textContent=a.x;
+mouseY.value=a.y;mouseYv.textContent=a.y;
+}
+
+let frames=0,last=performance.now();
+function tick(now){
+frames++;
+if(now-last>=1000){
+let f=Math.round(frames*1000/(now-last));
+frames=0;last=now;
+fps.textContent=f;fps2.textContent=f+' FPS';
+}
+requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+let gpuSupport=!!navigator.gpu;
+gpu.textContent=gpuSupport?'SUPORTADA':'BÁSICO';
+gpu2.textContent=gpu.textContent;
+
+restoreAim();
+refresh();
 </script>
-
 </body>
 </html>
 
