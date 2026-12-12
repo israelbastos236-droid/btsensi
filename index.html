@@ -1,53 +1,334 @@
-<div class="box" id="downloadPanelBox">
-  <h3>BAIXAR PAINEL BTSENSI</h3>
-  <p class="description">
-    Descarrega uma cópia do painel BTSENSI PRO.
-  </p>
-  <button class="btn" onclick="baixarPainel()">
-    ⬇ BAIXAR PAINEL
-  </button>
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="BTSENSI PRO — perfis de sensibilidade e ferramentas para jogadores.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>BTSENSI PRO</title>
+<style>
+:root{--red:#ff2638;--bg:#080808;--panel:#141414;--muted:#aaa;--white:#f7f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top right,#31070c 0,transparent 35%),var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(10px);z-index:2}
+.logo{font-weight:1000;font-size:25px;letter-spacing:1px}
+.logo span{color:var(--red)}
+.badge{font-size:11px;border:1px solid var(--red);color:var(--red);padding:5px 9px;border-radius:20px}
+main{max-width:1050px;margin:auto;padding:24px 16px 60px}
+.hero{padding:28px 22px;border:1px solid #452027;border-radius:18px;background:linear-gradient(120deg,#1c090c,#111 60%,#25070b);box-shadow:0 12px 40px #000}
+h1{font-size:clamp(28px,6vw,48px);margin:0 0 8px}
+.red{color:var(--red)}
+p{color:#c5c5c5;line-height:1.5}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+button,.btn{background:var(--red);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.tab{background:#202020;border:1px solid #333}
+.tab.active{background:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid #303030;border-radius:15px;padding:18px;margin-bottom:14px}
+label{display:block;margin:12px 0 6px;color:#ddd;font-weight:700}
+input,select{width:100%;accent-color:var(--red)}
+select{padding:11px;background:#222;color:white;border:1px solid #444;border-radius:8px}
+.value{float:right;color:var(--red)}
+.result{font-size:19px;font-weight:900;color:white;padding:12px;background:#090909;border-radius:9px;margin:8px 0}
+.small{font-size:12px;color:var(--muted)}
+.hidden{display:none}
+.saved{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #333;padding:10px 0}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BT<span>SENSI</span> <span style="font-size:12px">PRO</span></div>
+<div class="badge">APP • ANDROID + PC</div>
+</header>
+
+<main>
+
+<section class="hero">
+<h1>A tua mira. <span class="red">A tua configuração.</span></h1>
+<p>Cria, guarda e organiza perfis de sensibilidade para testar manualmente no Free Fire.</p>
+<button onclick="showTab('gerador')">GERAR SENSI</button>
+</section>
+
+<nav class="tabs">
+<button class="tab active" id="t-gerador" onclick="showTab('gerador')">Gerador</button>
+<button class="tab" id="t-aim" onclick="showTab('aim')">AIM PRO</button>
+<button class="tab" id="t-pc" onclick="showTab('pc')">PC BOOST</button>
+<button class="tab" id="t-guardados" onclick="showTab('guardados')">Guardados</button>
+</nav>
+
+<section id="gerador">
+<div class="card">
+<h2>Gerador de sensibilidade</h2>
+
+<div class="grid">
+<div>
+<label>Dispositivo</label>
+<select id="device">
+<option>Android</option>
+<option>iPhone / iOS</option>
+<option>PC — BlueStacks</option>
+<option>PC — LDPlayer</option>
+</select>
 </div>
-// DOWNLOAD DO PAINEL BTSENSI
-async function baixarPainel() {
-  try {
-    const resposta = await fetch(window.location.href, {
-      cache: "no-store"
-    });
 
-    if (!resposta.ok) {
-      throw new Error("Não foi possível descarregar.");
-    }
+<div>
+<label>Estilo de jogo</label>
+<select id="style">
+<option value="equilibrado">Equilibrado</option>
+<option value="rapido">Movimento rápido</option>
+<option value="controlado">Mais controlo</option>
+</select>
+</div>
+</div>
 
-    const codigo = await resposta.text();
-    const ficheiro = new Blob([codigo], {
-      type: "text/html;charset=utf-8"
-    });
+<button onclick="generate()">GERAR PERFIL</button>
 
-    const url = URL.createObjectURL(ficheiro);
-    const link = document.createElement("a");
+<div id="generated" class="hidden">
+<h3 class="red">O teu perfil</h3>
+<div id="values"></div>
+<button onclick="saveProfile()">GUARDAR PERFIL</button>
+</div>
 
-    link.href = url;
-    link.download = "BTSENSI-PAINEL.html";
+<p class="small">
+Os valores são sugestões para testar. Ajusta dentro do Free Fire;
+nenhum perfil garante headshots ou elimina o tremor da mira.
+</p>
+</div>
+</section>
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+<section id="aim" class="hidden">
+<div class="card">
+<h2>BTSENSI <span class="red">AIM PRO</span></h2>
 
-    URL.revokeObjectURL(url);
+<p>
+Guarda preferências de sensibilidade do rato para consulta.
+Estes controlos não alteram diretamente o rato nem o Free Fire.
+</p>
 
-    localStorage.setItem("btsensiPainelBaixado", "sim");
+<div class="grid">
+<div>
+<label>Mouse X <span class="value" id="xv">50</span></label>
+<input type="range" min="1" max="100" value="50"
+oninput="xv.textContent=this.value">
+</div>
 
-    document.getElementById("downloadPanelBox")
-      .classList.add("hidden");
+<div>
+<label>Mouse Y <span class="value" id="yv">50</span></label>
+<input type="range" min="1" max="100" value="50"
+oninput="yv.textContent=this.value">
+</div>
+</div>
 
-  } catch (erro) {
-    alert("Não foi possível descarregar o painel.");
-  }
+<div class="grid">
+<div>
+<label>Mira Clean</label>
+<p>Testa movimentos suaves e pequenos ajustes.</p>
+</div>
+
+<div>
+<label>Red Dot</label>
+<p>Experimenta reduzir gradualmente a sensibilidade se a mira parecer instável.</p>
+</div>
+
+<div>
+<label>Drag Headshot</label>
+<p>Treina o arrasto em modo de treino, sem automatizações.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pc" class="hidden">
+<div class="card">
+<h2>BTSENSI <span class="red">PC BOOST</span></h2>
+
+<p>
+Ferramentas e orientações seguras para preparar o Windows.
+A app não fecha processos nem limpa RAM automaticamente.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Game Mode</h3>
+<p>Abre as definições do Modo de Jogo do Windows.</p>
+<a class="btn" href="ms-settings:gaming-gamemode">ABRIR DEFINIÇÕES</a>
+</div>
+
+<div class="card">
+<h3>RAM Clean</h3>
+<p>
+Fecha manualmente programas que não estás a usar.
+Guarda o teu trabalho antes de fechar qualquer aplicação.
+</p>
+</div>
+
+<div class="card">
+<h3>Live Mode</h3>
+<p>
+Antes de transmitir, fecha separadores desnecessários
+e confirma que tens espaço livre.
+</p>
+</div>
+
+<div class="card">
+<h3>FPS / GPU</h3>
+<p>
+Usa o contador do próprio jogo/emulador ou ferramentas
+oficiais do Windows e do fabricante da placa gráfica.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="guardados" class="hidden">
+<div class="card">
+<h2>Perfis guardados</h2>
+<div id="savedList">
+<p class="small">Ainda não guardaste nenhum perfil.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+BTSENSI PRO • Ferramenta independente de perfis.
+Não modifica nem injeta código no Free Fire.
+</footer>
+
+<script>
+let current=null;
+
+function showTab(name){
+['gerador','aim','pc','guardados'].forEach(id=>{
+document.getElementById(id).classList.toggle('hidden',id!==name);
+document.getElementById('t-'+id).classList.toggle('active',id===name);
+});
 }
 
-// ESCONDER A OPÇÃO DEPOIS DO DOWNLOAD
-if (localStorage.getItem("btsensiPainelBaixado") === "sim") {
-  document.getElementById("downloadPanelBox")
-    ?.classList.add("hidden");
+function generate(){
+
+const device=document.getElementById('device').value;
+const style=document.getElementById('style').value;
+
+const base=
+style==='rapido'
+?{g:190,r:185,a:180,b:175,awm:110,cam:160}
+:style==='controlado'
+?{g:150,r:145,a:135,b:125,awm:85,cam:120}
+:{g:170,r:165,a:155,b:145,awm:95,cam:140};
+
+if(device.includes('PC')){
+base.g-=10;
+base.r-=10;
 }
+
+if(device.includes('iPhone')){
+base.g+=5;
+base.r+=5;
+}
+
+current={
+device,
+style,
+values:base,
+name:device+' • '+style
+};
+
+document.getElementById('values').innerHTML=
+Object.entries(base).map(([k,v])=>
+`<div class="result">
+${({g:'Geral',r:'Ponto vermelho',a:'Mira 2x',b:'Mira 4x',awm:'Mira AWM',cam:'Câmara livre'})[k]}
+<span class="red">${v}</span>
+</div>`
+).join('');
+
+document.getElementById('generated').classList.remove('hidden');
+}
+
+function saveProfile(){
+
+if(!current)return;
+
+let arr=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
+
+arr.unshift({...current,id:Date.now()});
+
+localStorage.setItem('btsensiProfiles',JSON.stringify(arr));
+
+renderSaved();
+
+alert('Perfil guardado neste dispositivo!');
+}
+
+function renderSaved(){
+
+let arr=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
+
+let box=document.getElementById('savedList');
+
+box.innerHTML=arr.length
+?arr.map(p=>`
+<div class="saved">
+<span>
+<b>${p.name}</b><br>
+<small>${p.device}</small>
+</span>
+<button onclick="loadProfile(${p.id})">VER</button>
+<button onclick="deleteProfile(${p.id})">APAGAR</button>
+</div>
+`).join('')
+:'<p class="small">Ainda não guardaste nenhum perfil.</p>';
+}
+
+function loadProfile(id){
+
+let p=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]')
+.find(x=>x.id===id);
+
+if(!p)return;
+
+current=p;
+
+document.getElementById('values').innerHTML=
+Object.entries(p.values).map(([k,v])=>
+`<div class="result">
+${k.toUpperCase()}
+<span class="red">${v}</span>
+</div>`
+).join('');
+
+document.getElementById('generated').classList.remove('hidden');
+
+showTab('gerador');
+}
+
+function deleteProfile(id){
+
+let arr=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]')
+.filter(x=>x.id!==id);
+
+localStorage.setItem('btsensiProfiles',JSON.stringify(arr));
+
+renderSaved();
+}
+
+if('serviceWorker' in navigator){
+window.addEventListener('load',()=>
+navigator.serviceWorker.register('./sw.js').catch(()=>{})
+);
+}
+
+renderSaved();
+</script>
+
+</body>
+</html>
 
