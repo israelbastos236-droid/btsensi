@@ -7,42 +7,163 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
-header{padding:20px;background:#111;border-bottom:2px solid #ff1744}
+
+body{
+ margin:0;
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:20px;
+ background:#111;
+ border-bottom:2px solid #ff1744;
+}
+
 header h1{color:#ff1744;margin:0}
-header p{color:#aaa}
+header p{color:#aaa;margin-bottom:0}
+
 .container{display:flex;min-height:100vh}
-nav{width:220px;background:#101010;padding:20px}
-nav button{display:block;width:100%;margin:10px 0;padding:13px;background:#1b1b1b;color:white;border:1px solid #333;border-radius:8px;text-align:left;cursor:pointer}
-nav button:hover{border-color:#ff1744;color:#ff1744}
-main{flex:1;padding:22px;min-width:0}
+
+nav{
+ width:220px;
+ background:#101010;
+ padding:20px;
+}
+
+nav button{
+ display:block;
+ width:100%;
+ margin:10px 0;
+ padding:13px;
+ background:#1b1b1b;
+ color:white;
+ border:1px solid #333;
+ border-radius:8px;
+ text-align:left;
+ cursor:pointer;
+}
+
+nav button:hover{
+ border-color:#ff1744;
+ color:#ff1744;
+}
+
+main{
+ flex:1;
+ padding:22px;
+ min-width:0;
+}
+
 .section{display:none}
 .section.active{display:block}
-.card{background:#151515;border:1px solid #292929;border-radius:12px;padding:18px;margin-bottom:16px}
+
+.card{
+ background:#151515;
+ border:1px solid #292929;
+ border-radius:12px;
+ padding:18px;
+ margin-bottom:16px;
+}
+
 h2{color:#ff1744}
 h3{margin-top:0}
-input,select{width:100%;padding:11px;margin:8px 0;background:#222;color:white;border:1px solid #444;border-radius:7px}
+
+input,select{
+ width:100%;
+ padding:11px;
+ margin:8px 0;
+ background:#222;
+ color:white;
+ border:1px solid #444;
+ border-radius:7px;
+}
+
 input[type=range]{padding:0}
-input[type=checkbox]{width:20px;height:20px;accent-color:#ff1744;cursor:pointer}
-.action{padding:11px 16px;border:0;border-radius:7px;background:#ff1744;color:white;font-weight:bold;cursor:pointer;margin:4px}
-.action:hover{background:#d50032}
-.profile-option{display:flex;align-items:center;gap:12px;background:#202020;padding:13px;border:1px solid #383838;border-radius:9px;margin:10px 0;cursor:pointer}
-.profile-option input{width:20px;height:20px;margin:0;flex-shrink:0}
+
+input[type=checkbox]{
+ width:21px;
+ height:21px;
+ accent-color:#ff1744;
+ cursor:pointer;
+}
+
+.profile-option{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ background:#202020;
+ padding:14px;
+ border:1px solid #383838;
+ border-radius:9px;
+ cursor:pointer;
+}
+
+.profile-option input{
+ flex-shrink:0;
+ margin:0;
+}
+
 .profile-option span{font-weight:bold}
-.status{font-size:13px;color:#aaa;margin-top:8px}
+
+.action{
+ padding:11px 16px;
+ border:0;
+ border-radius:7px;
+ background:#ff1744;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
+}
+
+.action:hover{background:#d50032}
+
+.status{
+ font-size:13px;
+ color:#aaa;
+ margin-top:10px;
+}
+
 .enabled{color:#00df86}
 .disabled{color:#ff6262}
-.value{color:#ff1744;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.profile{background:#222;padding:12px;border-radius:8px;margin:8px 0}
-.small{font-size:12px;color:#aaa}
-.control{margin-top:12px;padding-top:10px;border-top:1px solid #333}
-.control:has(input:disabled){opacity:.55}
+
+.value{
+ color:#ff1744;
+ font-weight:bold;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+
+.profile{
+ background:#222;
+ padding:12px;
+ border-radius:8px;
+ margin:8px 0;
+}
+
+.small{
+ font-size:12px;
+ color:#aaa;
+}
+
+#mouseControls{display:none;margin-top:15px}
+
 @media(max-width:700px){
-.container{display:block}
-nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
-nav button{margin:3px 0}
-main{padding:12px}
+ .container{display:block}
+ nav{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:5px;
+ }
+ nav button{margin:3px 0}
+ main{padding:12px}
 }
 </style>
 </head>
@@ -66,10 +187,14 @@ main{padding:12px}
 
 <main>
 
+<!-- DASHBOARD -->
+
 <section id="dashboard" class="section active">
+
 <h2>Dashboard</h2>
 
 <div class="grid">
+
 <div class="card">
 <h3>FPS do Painel</h3>
 <h2 id="fps">--</h2>
@@ -84,79 +209,78 @@ main{padding:12px}
 <h3>Perfis Guardados</h3>
 <h2 id="profileCount">0</h2>
 </div>
+
 </div>
 
 <div class="card">
 <h3>Bem-vindo ao BTSENSI PRO</h3>
-<p>Ativa os teus perfis e configura o teu painel.</p>
+<p>Controla as tuas configurações, gera sensibilidades e guarda os teus perfis.</p>
 </div>
+
 </section>
 
 <!-- AIM PRO -->
 
 <section id="aim" class="section">
+
 <h2>BTSENSI AIM PRO</h2>
 
 <div class="grid">
 
 <div class="card">
+
 <label class="profile-option">
 <input type="checkbox" id="cleanCheck">
 <span>Perfil Mira Clean</span>
 </label>
+
 <p class="status" id="cleanStatus">DESATIVADO</p>
 
-<div class="control">
-<label>Valor Mira Clean</label>
-<input type="range" id="clean" min="0" max="200" value="100" disabled>
-<p>Valor: <span class="value" id="cleanV">100</span></p>
-</div>
 </div>
 
 <div class="card">
+
 <label class="profile-option">
 <input type="checkbox" id="redCheck">
 <span>Perfil Red Dot</span>
 </label>
+
 <p class="status" id="redStatus">DESATIVADO</p>
 
-<div class="control">
-<label>Valor Red Dot</label>
-<input type="range" id="red" min="0" max="200" value="100" disabled>
-<p>Valor: <span class="value" id="redV">100</span></p>
-</div>
 </div>
 
 <div class="card">
+
 <label class="profile-option">
 <input type="checkbox" id="dragCheck">
 <span>Perfil Drag Headshot</span>
 </label>
+
 <p class="status" id="dragStatus">DESATIVADO</p>
 
-<div class="control">
-<label>Valor Drag Headshot</label>
-<input type="range" id="drag" min="0" max="200" value="100" disabled>
-<p>Valor: <span class="value" id="dragV">100</span></p>
-</div>
 </div>
 
 <div class="card">
+
 <label class="profile-option">
 <input type="checkbox" id="mouseCheck">
 <span>Perfil Mouse Control</span>
 </label>
+
 <p class="status" id="mouseStatus">DESATIVADO</p>
 
-<div class="control">
+<div id="mouseControls">
+
 <label>Mouse X</label>
-<input type="range" id="mouseX" min="0" max="200" value="100" disabled>
+<input type="range" id="mouseX" min="0" max="200" value="100">
 <p>Valor X: <span class="value" id="mouseXv">100</span></p>
 
 <label>Mouse Y</label>
-<input type="range" id="mouseY" min="0" max="200" value="100" disabled>
+<input type="range" id="mouseY" min="0" max="200" value="100">
 <p>Valor Y: <span class="value" id="mouseYv">100</span></p>
+
 </div>
+
 </div>
 
 </div>
@@ -165,15 +289,19 @@ main{padding:12px}
 <button class="action" onclick="saveAim()">GUARDAR CONFIGURAÇÃO</button>
 <button class="action" onclick="restoreAim()">RESTAURAR</button>
 </div>
+
 </section>
 
-<!-- GERADOR -->
+<!-- GERADOR DE SENSI -->
 
 <section id="generator" class="section">
+
 <h2>GERAR SENSIBILIDADE</h2>
 
 <div class="card">
+
 <label>Dispositivo</label>
+
 <select id="device">
 <option>Android</option>
 <option>iPhone / iOS</option>
@@ -182,6 +310,7 @@ main{padding:12px}
 </select>
 
 <label>Estilo</label>
+
 <select id="style">
 <option>Equilibrado</option>
 <option>Rápido</option>
@@ -192,71 +321,105 @@ main{padding:12px}
 
 <div id="values"></div>
 
-<button class="action" id="saveGenerated" style="display:none" onclick="saveProfile()">GUARDAR PERFIL</button>
+<button class="action" id="saveGenerated" style="display:none" onclick="saveProfile()">
+GUARDAR PERFIL
+</button>
+
 </div>
+
 </section>
 
-<!-- PERFIS -->
+<!-- PERFIS GUARDADOS -->
 
 <section id="profiles" class="section">
+
 <h2>PERFIS GUARDADOS</h2>
-<div class="card" id="savedList">Ainda não tens perfis guardados.</div>
+
+<div class="card" id="savedList">
+Ainda não tens perfis guardados.
+</div>
+
 </section>
 
 <!-- PC BOOST -->
 
 <section id="boost" class="section">
+
 <h2>BTSENSI PC BOOST</h2>
 
 <div class="grid">
 
 <div class="card">
+
 <label class="profile-option">
 <input type="checkbox" id="ramCheck">
 <span>Perfil RAM Clean</span>
 </label>
+
 <p class="status" id="ramStatus">DESATIVADO</p>
-<p>Ajuda a identificar programas que estão a consumir memória.</p>
+
+<p>Ajuda a verificar os programas que estão a utilizar memória.</p>
+
 <button class="action" onclick="openTaskManager()">ABRIR GESTOR DE TAREFAS</button>
+
 </div>
 
 <div class="card">
+
 <label class="profile-option">
 <input type="checkbox" id="gameCheck">
 <span>Perfil Game Mode</span>
 </label>
+
 <p class="status" id="gameStatus">DESATIVADO</p>
+
 <p>Acede às definições do Modo de Jogo do Windows.</p>
+
 <button class="action" onclick="openGameMode()">ABRIR MODO DE JOGO</button>
+
 </div>
 
 <div class="card">
+
 <label class="profile-option">
 <input type="checkbox" id="liveCheck">
 <span>Perfil Live Mode</span>
 </label>
+
 <p class="status" id="liveStatus">DESATIVADO</p>
+
 <p>Prepara o computador para transmissões.</p>
+
 <button class="action" onclick="prepareLive()">PREPARAR LIVE</button>
+
 </div>
 
 <div class="card">
+
 <label class="profile-option">
 <input type="checkbox" id="fpsCheck">
 <span>Perfil FPS Monitor</span>
 </label>
+
 <p class="status" id="fpsStatus">DESATIVADO</p>
+
 <p>FPS estimados deste painel:</p>
+
 <h2 id="fps2">--</h2>
+
 </div>
 
 <div class="card">
+
 <label class="profile-option">
 <input type="checkbox" id="gpuCheck">
 <span>Perfil GPU Monitor</span>
 </label>
+
 <p class="status" id="gpuStatus">DESATIVADO</p>
-<p id="gpu2">Verificação de compatibilidade do navegador.</p>
+
+<p id="gpu2">A verificar compatibilidade...</p>
+
 </div>
 
 </div>
@@ -265,142 +428,176 @@ main{padding:12px}
 <button class="action" onclick="saveBoost()">GUARDAR CONFIGURAÇÕES PC BOOST</button>
 <button class="action" onclick="restoreBoost()">RESTAURAR PC BOOST</button>
 </div>
+
 </section>
 
 </main>
 </div>
 
 <script>
+
 const $ = id => document.getElementById(id);
 
+/* NAVEGAÇÃO */
+
 function showPage(id){
- document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+
+ document.querySelectorAll('.section').forEach(section=>{
+  section.classList.remove('active');
+ });
+
  $(id).classList.add('active');
+
 }
 
 /* AIM PRO */
 
-const aimProfiles = {
- clean:{check:'cleanCheck',status:'cleanStatus',inputs:['clean']},
- red:{check:'redCheck',status:'redStatus',inputs:['red']},
- drag:{check:'dragCheck',status:'dragStatus',inputs:['drag']},
- mouse:{check:'mouseCheck',status:'mouseStatus',inputs:['mouseX','mouseY']}
-};
+const aimOptions = [
+ ['cleanCheck','cleanStatus'],
+ ['redCheck','redStatus'],
+ ['dragCheck','dragStatus'],
+ ['mouseCheck','mouseStatus']
+];
 
-function updateAimProfile(name){
- const p=aimProfiles[name];
- const enabled=$(p.check).checked;
+function updateAimStatus(){
 
- $(p.status).textContent=enabled?'ATIVADO':'DESATIVADO';
- $(p.status).className='status '+(enabled?'enabled':'disabled');
+ aimOptions.forEach(([check,status])=>{
 
- p.inputs.forEach(id=>{
-  $(id).disabled=!enabled;
+  const active=$(check).checked;
+
+  $(status).textContent=active?'ATIVADO':'DESATIVADO';
+
+  $(status).className='status '+(active?'enabled':'disabled');
+
  });
- saveAim();
+
+ $('mouseControls').style.display=
+ $('mouseCheck').checked?'block':'none';
+
 }
 
-Object.keys(aimProfiles).forEach(name=>{
- $(aimProfiles[name].check).addEventListener('change',()=>updateAimProfile(name));
+aimOptions.forEach(([check])=>{
+
+ $(check).addEventListener('change',()=>{
+  updateAimStatus();
+  saveAim();
+ });
+
 });
 
-function updateValue(id,output){
- $(id).addEventListener('input',()=>{
-  $(output).textContent=$(id).value;
- });
-}
-
-updateValue('clean','cleanV');
-updateValue('red','redV');
-updateValue('drag','dragV');
-updateValue('mouseX','mouseXv');
-updateValue('mouseY','mouseYv');
-
 function saveAim(){
+
  const data={};
 
- Object.keys(aimProfiles).forEach(name=>{
-  const p=aimProfiles[name];
-  data[name]={
-   enabled:$(p.check).checked,
-   values:p.inputs.map(id=>$(id).value)
-  };
+ aimOptions.forEach(([check])=>{
+  data[check]=$(check).checked;
  });
 
+ data.mouseX=$('mouseX').value;
+ data.mouseY=$('mouseY').value;
+
  localStorage.setItem('btsensiAim',JSON.stringify(data));
+
 }
 
 function restoreAim(){
- const data=JSON.parse(localStorage.getItem('btsensiAim')||'null');
 
- Object.keys(aimProfiles).forEach(name=>{
-  const p=aimProfiles[name];
-  const saved=data&&data[name];
+ const data=JSON.parse(localStorage.getItem('btsensiAim')||'{}');
 
-  $(p.check).checked=saved?saved.enabled:false;
-
-  p.inputs.forEach((id,index)=>{
-   $(id).value=saved?saved.values[index]:100;
-   $(id+'V').textContent=$(id).value;
-  });
-
-  updateAimProfile(name);
+ aimOptions.forEach(([check])=>{
+  $(check).checked=!!data[check];
  });
+
+ $('mouseX').value=data.mouseX??100;
+ $('mouseY').value=data.mouseY??100;
+
+ $('mouseXv').textContent=$('mouseX').value;
+ $('mouseYv').textContent=$('mouseY').value;
+
+ updateAimStatus();
+
 }
+
+$('mouseX').addEventListener('input',()=>{
+ $('mouseXv').textContent=$('mouseX').value;
+ saveAim();
+});
+
+$('mouseY').addEventListener('input',()=>{
+ $('mouseYv').textContent=$('mouseY').value;
+ saveAim();
+});
 
 /* PC BOOST */
 
-const boostProfiles={
- ram:{check:'ramCheck',status:'ramStatus'},
- game:{check:'gameCheck',status:'gameStatus'},
- live:{check:'liveCheck',status:'liveStatus'},
- fps:{check:'fpsCheck',status:'fpsStatus'},
- gpu:{check:'gpuCheck',status:'gpuStatus'}
-};
+const boostOptions=[
+ ['ramCheck','ramStatus'],
+ ['gameCheck','gameStatus'],
+ ['liveCheck','liveStatus'],
+ ['fpsCheck','fpsStatus'],
+ ['gpuCheck','gpuStatus']
+];
 
-function updateBoostProfile(name){
- const p=boostProfiles[name];
- const enabled=$(p.check).checked;
+function updateBoostStatus(){
 
- $(p.status).textContent=enabled?'ATIVADO':'DESATIVADO';
- $(p.status).className='status '+(enabled?'enabled':'disabled');
+ boostOptions.forEach(([check,status])=>{
 
- saveBoost();
+  const active=$(check).checked;
+
+  $(status).textContent=active?'ATIVADO':'DESATIVADO';
+
+  $(status).className='status '+(active?'enabled':'disabled');
+
+ });
+
 }
 
-Object.keys(boostProfiles).forEach(name=>{
- $(boostProfiles[name].check).addEventListener('change',()=>updateBoostProfile(name));
+boostOptions.forEach(([check])=>{
+
+ $(check).addEventListener('change',()=>{
+  updateBoostStatus();
+  saveBoost();
+ });
+
 });
 
 function saveBoost(){
+
  const data={};
 
- Object.keys(boostProfiles).forEach(name=>{
-  data[name]=$(boostProfiles[name].check).checked;
+ boostOptions.forEach(([check])=>{
+  data[check]=$(check).checked;
  });
 
  localStorage.setItem('btsensiBoost',JSON.stringify(data));
+
 }
 
 function restoreBoost(){
- const data=JSON.parse(localStorage.getItem('btsensiBoost')||'null');
 
- Object.keys(boostProfiles).forEach(name=>{
-  const p=boostProfiles[name];
-  $(p.check).checked=data?!!data[name]:false;
-  updateBoostProfile(name);
+ const data=JSON.parse(localStorage.getItem('btsensiBoost')||'{}');
+
+ boostOptions.forEach(([check])=>{
+  $(check).checked=!!data[check];
  });
+
+ updateBoostStatus();
+
 }
 
 /* GERADOR */
 
 function generateSensi(){
+
  const device=$('device').value;
  const style=$('style').value;
 
- let base=device==='Android'?145:
-          device==='iPhone / iOS'?135:
-          device==='PC BlueStacks'?160:150;
+ let base;
+
+ if(device==='Android')base=145;
+ else if(device==='iPhone / iOS')base=135;
+ else if(device==='PC BlueStacks')base=160;
+ else base=150;
 
  if(style==='Rápido')base+=15;
  if(style==='Controlo')base-=15;
@@ -408,95 +605,150 @@ function generateSensi(){
  const variation=()=>Math.floor(Math.random()*13)-6;
 
  const result={
+
   'Geral':base+variation(),
+
   'Ponto vermelho':base-5+variation(),
+
   'Mira 2x':base-15+variation(),
+
   'Mira 4x':base-25+variation(),
+
   'Mira AWM':base-40+variation(),
+
   'Câmara livre':base+5+variation()
+
  };
 
- window.generatedProfile={device,style,result};
+ window.generatedProfile={
+  device,
+  style,
+  result
+ };
 
- $('values').innerHTML='<h3>Resultado da Sensi</h3>'+
+ $('values').innerHTML=
+ '<h3>Resultado da Sensi</h3>'+
  Object.entries(result).map(([key,value])=>
  `<p>${key}: <span class="value">${value}</span></p>`
  ).join('');
 
  $('saveGenerated').style.display='inline-block';
+
 }
 
+/* PERFIS */
+
 function saveProfile(){
+
  if(!window.generatedProfile)return;
 
  const profiles=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
 
  profiles.push({
+
   ...window.generatedProfile,
+
   date:new Date().toLocaleString()
+
  });
 
  localStorage.setItem('btsensiProfiles',JSON.stringify(profiles));
+
  updateProfiles();
 
- alert('Perfil guardado!');
+ alert('Perfil guardado com sucesso!');
+
 }
 
 function updateProfiles(){
+
  const profiles=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
 
  $('profileCount').textContent=profiles.length;
 
- if(!profiles.length){
+ if(profiles.length===0){
+
   $('savedList').textContent='Ainda não tens perfis guardados.';
+
   return;
+
  }
 
- $('savedList').innerHTML=profiles.map((p,i)=>`
+ $('savedList').innerHTML=profiles.map((profile,index)=>`
+
  <div class="profile">
- <b>${p.device} - ${p.style}</b>
- <p class="small">${p.date}</p>
- ${Object.entries(p.result).map(([k,v])=>`<p>${k}: ${v}</p>`).join('')}
- <button class="action" onclick="deleteProfile(${i})">APAGAR</button>
- </div>`).join('');
+
+ <b>${profile.device} - ${profile.style}</b>
+
+ <p class="small">${profile.date}</p>
+
+ ${Object.entries(profile.result).map(([key,value])=>
+ `<p>${key}: ${value}</p>`
+ ).join('')}
+
+ <button class="action" onclick="deleteProfile(${index})">
+ APAGAR
+ </button>
+
+ </div>
+
+ `).join('');
+
 }
 
 function deleteProfile(index){
+
  const profiles=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
+
  profiles.splice(index,1);
+
  localStorage.setItem('btsensiProfiles',JSON.stringify(profiles));
+
  updateProfiles();
+
 }
 
 /* PC BOOST AÇÕES */
 
 function openTaskManager(){
- alert('No Windows, utiliza Ctrl + Shift + Esc para abrir o Gestor de Tarefas.');
+
+ alert('No Windows, pressiona CTRL + SHIFT + ESC para abrir o Gestor de Tarefas.');
+
 }
 
 function openGameMode(){
+
  window.location.href='ms-settings:gaming-gamemode';
+
 }
 
 function prepareLive(){
- alert('Antes da live, verifica a internet, o microfone e fecha programas que não vais utilizar.');
+
+ alert('Verifica a internet, o microfone e fecha programas que não vais utilizar durante a live.');
+
 }
 
 /* FPS DO PAINEL */
 
-let last=performance.now(),frames=0;
+let last=performance.now();
+let frames=0;
 
 function fpsLoop(now){
+
  frames++;
 
  if(now-last>=1000){
+
   $('fps').textContent=frames;
   $('fps2').textContent=frames;
+
   frames=0;
   last=now;
+
  }
 
  requestAnimationFrame(fpsLoop);
+
 }
 
 requestAnimationFrame(fpsLoop);
@@ -505,10 +757,13 @@ requestAnimationFrame(fpsLoop);
 
 const gpuSupported=!!navigator.gpu;
 
-$('gpu').textContent=gpuSupported?'WebGPU disponível':'WebGPU não disponível';
-$('gpu2').textContent=gpuSupported?
- 'O navegador suporta WebGPU.':
- 'O navegador não disponibiliza WebGPU.';
+$('gpu').textContent=
+ gpuSupported?'WebGPU disponível':'WebGPU não disponível';
+
+$('gpu2').textContent=
+ gpuSupported
+ ?'O navegador suporta WebGPU.'
+ :'O navegador não disponibiliza WebGPU.';
 
 /* INICIAR */
 
