@@ -775,4 +775,153 @@ updateProfiles();
 
 </body>
 </html>
+<style>
+/* TEMA PRETO E BRANCO */
+:root {
+    --primary: #ffffff;
+    --background: #050505;
+    --panel: #111111;
+    --text: #ffffff;
+    --border: #ffffff;
+}
 
+body {
+    background: #050505 !important;
+    color: white !important;
+}
+
+button {
+    border-color: white !important;
+}
+
+/* SABOR HACK */
+.sabor-container {
+    background: #111;
+    border: 1px solid #fff;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 20px 0;
+    color: white;
+}
+
+.sabor-title {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.sabor-description {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.sabor-switch {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.bluetooth-button {
+    width: 65px;
+    height: 35px;
+    background: #333;
+    border: 2px solid white;
+    border-radius: 30px;
+    position: relative;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.bluetooth-button::after {
+    content: "";
+    width: 25px;
+    height: 25px;
+    background: white;
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.bluetooth-button.active {
+    background: white;
+}
+
+.bluetooth-button.active::after {
+    background: black;
+    left: 32px;
+}
+
+.sabor-status {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.sabor-status.on {
+    color: white;
+}
+
+.sabor-status.off {
+    color: #888;
+}
+</style>
+
+<!-- SABOR HACK -->
+<div class="sabor-container">
+
+    <div class="sabor-title">⚡ SABOR HACK</div>
+
+    <div class="sabor-description">
+        CONFIGURAÇÃO DE MIRA
+    </div>
+
+    <div class="sabor-switch">
+
+        <span>ATIVAR</span>
+
+        <button
+            class="bluetooth-button"
+            id="saborButton"
+            onclick="toggleSabor()"
+            aria-label="Ativar ou desativar Sabor Hack"
+            aria-pressed="false">
+        </button>
+
+    </div>
+
+    <div class="sabor-status off" id="saborStatus">
+        DESATIVADO
+    </div>
+
+</div>
+
+<script>
+function toggleSabor() {
+    const button = document.getElementById("saborButton");
+    const status = document.getElementById("saborStatus");
+
+    const ativo = button.classList.toggle("active");
+
+    button.setAttribute("aria-pressed", ativo);
+
+    if (ativo) {
+        status.textContent = "ATIVADO";
+        status.className = "sabor-status on";
+    } else {
+        status.textContent = "DESATIVADO";
+        status.className = "sabor-status off";
+    }
+
+    localStorage.setItem("saborHack", ativo);
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    if (localStorage.getItem("saborHack") === "true") {
+        toggleSabor();
+    }
+});
+</script>
