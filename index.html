@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BTSENSI ULTRA V3</title>
+<title>BTSENSI</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -12,88 +12,66 @@ body{
 background:#08000f;
 color:white;
 font-family:Arial,sans-serif;
-overflow-x:hidden;
-}
-
-body:before{
-content:"";
-position:fixed;
-inset:0;
-background:
-radial-gradient(circle at 20% 20%,#7900ff44,transparent 35%),
-radial-gradient(circle at 80% 80%,#c000ff33,transparent 35%);
-animation:background 8s infinite alternate;
-pointer-events:none;
-z-index:-1;
-}
-
-@keyframes background{
-to{filter:hue-rotate(70deg)}
 }
 
 header{
-padding:25px;
+padding:30px;
 text-align:center;
-border-bottom:1px solid #a000ff;
-box-shadow:0 0 25px #a000ff66;
+background:#11051c;
+border-bottom:2px solid #a000ff;
+box-shadow:0 0 25px #a000ff;
 }
 
 .logo{
-font-size:36px;
+font-size:38px;
 font-weight:900;
-letter-spacing:5px;
 color:#d580ff;
 text-shadow:0 0 20px #a000ff;
-animation:glow 2s infinite alternate;
-}
-
-@keyframes glow{
-to{text-shadow:0 0 35px #d580ff}
+letter-spacing:5px;
 }
 
 header p{
 color:#aaa;
-font-size:11px;
-letter-spacing:4px;
 margin-top:8px;
+letter-spacing:3px;
+font-size:11px;
 }
 
 .status{
 display:inline-block;
 margin-top:15px;
-padding:8px 20px;
+padding:9px 20px;
 border:1px solid #a000ff;
-border-radius:30px;
+border-radius:20px;
 color:#d580ff;
 }
 
-.layout{
+.container{
 display:flex;
 min-height:85vh;
 }
 
-aside{
-width:250px;
+.sidebar{
+width:240px;
 padding:20px;
 background:#100719;
-border-right:1px solid #7700aa;
+border-right:1px solid #8000bb;
 }
 
-aside h3{
+.sidebar h3{
 color:#c45cff;
 font-size:12px;
 margin:15px 0;
-letter-spacing:3px;
 }
 
 .nav{
 width:100%;
-padding:14px;
-margin-bottom:9px;
+padding:15px;
+margin-bottom:10px;
 background:#1c0d29;
-border:1px solid transparent;
-border-radius:9px;
 color:white;
+border:1px solid #4c176b;
+border-radius:9px;
 text-align:left;
 cursor:pointer;
 transition:.3s;
@@ -101,63 +79,50 @@ transition:.3s;
 
 .nav:hover,.nav.active{
 background:#6500a8;
-border-color:#d580ff;
 box-shadow:0 0 20px #a000ff;
-transform:translateX(5px);
+border-color:#d580ff;
 }
 
 main{
 flex:1;
 padding:30px;
-min-width:0;
 }
 
-.page{
-display:none;
-animation:appear .4s;
-}
-
+.page{display:none;animation:entrada .4s}
 .page.active{display:block}
 
-@keyframes appear{
+@keyframes entrada{
 from{opacity:0;transform:translateY(15px)}
 to{opacity:1;transform:translateY(0)}
 }
 
 h1{
+margin-bottom:12px;
 font-size:27px;
-margin-bottom:10px;
 }
 
-.description{
+.desc{
 color:#999;
 margin-bottom:25px;
-font-size:13px;
 }
 
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
 }
 
 .card{
 background:linear-gradient(145deg,#251033,#100719);
-border:1px solid #8c00c955;
-padding:22px;
+padding:25px;
+border:1px solid #8c00c9;
 border-radius:15px;
 transition:.3s;
-animation:cardGlow 4s infinite alternate;
-}
-
-@keyframes cardGlow{
-to{box-shadow:0 0 15px #a000ff44}
 }
 
 .card:hover{
-transform:translateY(-6px);
-border-color:#d580ff;
-box-shadow:0 0 25px #a000ff;
+transform:translateY(-5px);
+box-shadow:0 0 20px #a000ff77;
 }
 
 .card h3{
@@ -168,67 +133,50 @@ margin-bottom:15px;
 .card p{
 color:#aaa;
 font-size:13px;
-margin-bottom:12px;
-}
-
-input,select{
-width:100%;
-padding:12px;
-margin:8px 0 15px;
-background:#08000f;
-border:1px solid #9000cc;
-border-radius:8px;
-color:white;
+margin-bottom:15px;
 }
 
 button.action{
 width:100%;
-padding:13px;
-background:linear-gradient(90deg,#6500a8,#c000ff);
+padding:14px;
+background:linear-gradient(90deg,#6500a8,#bd42ff);
+color:white;
 border:0;
 border-radius:8px;
-color:white;
 font-weight:bold;
 cursor:pointer;
-transition:.3s;
 }
 
 button.action:hover{
-transform:scale(1.04);
-box-shadow:0 0 20px #c000ff;
+box-shadow:0 0 20px #a000ff;
 }
 
 .info{
-padding:15px;
 margin-top:15px;
-background:#0b0411;
+padding:14px;
+background:#09030e;
 border-left:3px solid #a000ff;
-border-radius:7px;
-color:#ccc;
-font-size:13px;
+color:#d580ff;
+border-radius:5px;
 }
-
-.value{color:#d580ff}
 
 footer{
 text-align:center;
 padding:25px;
 color:#777;
-font-size:11px;
 }
 
 @media(max-width:750px){
-.layout{display:block}
-aside{
+.container{display:block}
+.sidebar{
 width:100%;
 display:grid;
 grid-template-columns:repeat(2,1fr);
-gap:7px;
+gap:8px;
 }
-aside h3{grid-column:1/-1}
-.nav{margin:0;font-size:11px}
+.sidebar h3{grid-column:1/-1}
+.nav{margin:0}
 main{padding:18px}
-.logo{font-size:27px}
 }
 </style>
 </head>
@@ -236,363 +184,276 @@ main{padding:18px}
 <body>
 
 <header>
-<div class="logo">BT SENSI</div>
-<p>ULTIMATE GAMING CONTROL PANEL</p>
+<div class="logo">BTSENSI</div>
+<p>FREE FIRE GAMING PANEL</p>
 <div class="status">● BTSENSI ONLINE</div>
 </header>
 
-<div class="layout">
+<div class="container">
 
-<aside>
-<h3>OLD FEATURES</h3>
+<aside class="sidebar">
+<h3>MAIN PANEL</h3>
 
-<button class="nav active" onclick="show('home',this)">⌂ Dashboard</button>
+<button class="nav active" onclick="show('home',this)">⌂ INÍCIO</button>
 <button class="nav" onclick="show('sabor',this)">🔥 SABOR HACK</button>
-<button class="nav" onclick="show('hs',this)">🎯 HS PESCOÇO</button>
-<button class="nav" onclick="show('fpshk',this)">⚡ FPS EMULADOR HK</button>
-<button class="nav" onclick="show('aimpro',this)">◎ AIM PRO</button>
-<button class="nav" onclick="show('pcboost',this)">🚀 PC BOOST</button>
+<button class="nav" onclick="show('fps',this)">⚡ FPS EMULADOR HK</button>
+<button class="nav" onclick="show('aim',this)">🎯 AIM PRO</button>
+<button class="nav" onclick="show('pc',this)">🚀 PC BOOST</button>
 <button class="nav" onclick="show('download',this)">⬇ BAIXAR PAINEL</button>
-
-<h3>ULTRA FEATURES</h3>
-
-<button class="nav" onclick="show('aim',this)">◎ AIM CONTROL</button>
-<button class="nav" onclick="show('mouse',this)">🖱 MOUSE OPTIMIZER</button>
-<button class="nav" onclick="show('fps',this)">⚡ FPS BOOST</button>
-<button class="nav" onclick="show('emulator',this)">🎮 EMULATOR SETTINGS</button>
-<button class="nav" onclick="show('clean',this)">✦ CLEAN SYSTEM</button>
-<button class="nav" onclick="show('system',this)">◈ SYSTEM INFO</button>
-<button class="nav" onclick="show('extra',this)">★ EXTRA TOOLS</button>
 </aside>
 
 <main>
 
 <section id="home" class="page active">
 <h1>WELCOME TO BTSENSI</h1>
-<p class="description">Bem-vindo ao teu centro de controlo gamer.</p>
+<p class="desc">O teu painel de configurações Free Fire.</p>
 
 <div class="grid">
-<div class="card"><h3>🔥 SABOR HACK</h3><p>Controlo visual do modo especial.</p><button class="action" onclick="show('sabor')">OPEN</button></div>
-<div class="card"><h3>🎯 AIM CONTROL</h3><p>Configurações de mira e sensibilidade.</p><button class="action" onclick="show('aim')">OPEN</button></div>
-<div class="card"><h3>⚡ FPS BOOST</h3><p>Perfis de desempenho.</p><button class="action" onclick="show('fps')">OPEN</button></div>
-<div class="card"><h3>🖱 MOUSE OPTIMIZER</h3><p>Preferências do rato.</p><button class="action" onclick="show('mouse')">OPEN</button></div>
+
+<div class="card">
+<h3>🔥 SABOR HACK</h3>
+<p>Modo especial BTSENSI.</p>
+<button class="action" onclick="show('sabor')">ABRIR</button>
+</div>
+
+<div class="card">
+<h3>⚡ FPS EMULADOR HK</h3>
+<p>Configurações de FPS.</p>
+<button class="action" onclick="show('fps')">ABRIR</button>
+</div>
+
+<div class="card">
+<h3>🎯 AIM PRO</h3>
+<p>Configurações de sensibilidade.</p>
+<button class="action" onclick="show('aim')">ABRIR</button>
+</div>
+
+<div class="card">
+<h3>🚀 PC BOOST</h3>
+<p>Perfis de desempenho.</p>
+<button class="action" onclick="show('pc')">ABRIR</button>
+</div>
+
 </div>
 </section>
+
+<!-- SABOR HACK -->
 
 <section id="sabor" class="page">
 <h1>🔥 SABOR HACK</h1>
-<p class="description">BTSENSI SPECIAL CONTROL</p>
+<p class="desc">Painel especial BTSENSI.</p>
 
 <div class="card">
-<h3>💜 SABOR HACK</h3>
-<p>Ativa ou desativa o modo SABOR HACK.</p>
-<button class="action" id="saborBtn" onclick="toggleSabor()">ATIVAR SABOR HACK</button>
-<div class="info" id="saborStatus">STATUS: DESATIVADO</div>
+<h3>SABOR HACK</h3>
+<p>Ativa ou desativa o modo.</p>
+
+<button class="action" id="saborBtn" onclick="toggleSabor()">
+ATIVAR SABOR HACK
+</button>
+
+<div class="info" id="saborStatus">
+STATUS: DESATIVADO
+</div>
+
+<div id="hsSection" style="display:none;margin-top:20px">
+
+<div class="card">
+<h3>🎯 HS PESCOÇO</h3>
+<p>Configuração de treino de precisão.</p>
+<button class="action" onclick="alert('Modo de treino selecionado!')">
+ATIVAR HS PESCOÇO
+</button>
+</div>
+
+</div>
 </div>
 </section>
 
-<section id="hs" class="page">
-<h1>🎯 HS PESCOÇO</h1>
-<p class="description">Área de treino de precisão.</p>
-<div class="card">
-<h3>HS PESCOÇO</h3>
-<button class="action" onclick="alert('Treino de precisão selecionado!')">ATIVAR MODO DE TREINO</button>
-<div class="info">Ferramenta de treino. Não altera automaticamente a mira do jogo.</div>
-</div>
-</section>
+<!-- FPS -->
 
-<section id="fpshk" class="page">
+<section id="fps" class="page">
 <h1>⚡ FPS EMULADOR HK</h1>
+<p class="desc">Controlo do perfil FPS.</p>
+
 <div class="card">
 <h3>FPS EMULADOR HK</h3>
-<button class="action" id="fpshkBtn" onclick="toggleFeature('fpshk')">ATIVAR</button>
-<div class="info" id="fpshkStatus">STATUS: DESATIVADO</div>
+<button class="action" id="fpsBtn" onclick="toggleFPS()">
+ATIVAR FPS EMULADOR HK
+</button>
+<div class="info" id="fpsStatus">STATUS: DESATIVADO</div>
 </div>
 </section>
 
-<section id="aimpro" class="page">
-<h1>◎ AIM PRO</h1>
+<!-- AIM PRO -->
+
+<section id="aim" class="page">
+<h1>🎯 AIM PRO</h1>
+<p class="desc">Configurações de sensibilidade.</p>
+
 <div class="grid">
 <div class="card">
 <h3>AIM PRECISION</h3>
-<input type="range" min="1" max="100" value="70" id="aimPrecision">
-<p>Valor: <span id="aimPrecisionVal" class="value">70</span></p>
+<input type="range" min="1" max="100" value="70" id="precision">
+<p>Valor: <span id="precisionValue">70</span></p>
 </div>
+
 <div class="card">
 <h3>AIM PROFILE</h3>
-<select id="aimproProfile">
+<select id="profile">
 <option>Balanced</option>
 <option>Precision</option>
 <option>Fast Movement</option>
 </select>
-<button class="action" onclick="save('aimproProfile')">GUARDAR</button>
+<button class="action" onclick="saveProfile()">GUARDAR</button>
 </div>
 </div>
 </section>
 
-<section id="pcboost" class="page">
+<!-- PC BOOST -->
+
+<section id="pc" class="page">
 <h1>🚀 PC BOOST</h1>
-<div class="grid">
+<p class="desc">Perfis de desempenho do computador.</p>
+
 <div class="card">
-<h3>PERFORMANCE PROFILE</h3>
+<h3>PERFORMANCE MODE</h3>
 <select id="pcProfile">
 <option>Balanced</option>
 <option>Performance</option>
 <option>Low Resource</option>
 </select>
-<button class="action" onclick="save('pcProfile')">GUARDAR PERFIL</button>
-</div>
-<div class="card">
-<h3>PC STATUS</h3>
-<p>Verifica os recursos disponíveis na secção SYSTEM INFO.</p>
-<button class="action" onclick="show('system')">SYSTEM INFO</button>
-</div>
+<button class="action" onclick="savePC()">GUARDAR PERFIL</button>
+<div class="info" id="pcStatus">PERFIL NÃO GUARDADO</div>
 </div>
 </section>
+
+<!-- DOWNLOAD -->
 
 <section id="download" class="page">
 <h1>⬇ BAIXAR PAINEL</h1>
 <div class="card">
-<h3>BTSENSI ULTRA V3</h3>
-<p>Guarda uma cópia local da página.</p>
-<button class="action" onclick="downloadPanel()">DOWNLOAD HTML</button>
-</div>
-</section>
-
-<section id="aim" class="page">
-<h1>◎ AIM CONTROL</h1>
-<div class="grid">
-<div class="card">
-<h3>AIM PRECISION</h3>
-<input type="range" min="1" max="100" value="70" id="precision">
-<p>Valor: <span id="precisionVal" class="value">70</span></p>
-</div>
-<div class="card">
-<h3>X SENSITIVITY</h3>
-<input type="range" min="1" max="100" value="50" id="xs">
-<p>Valor: <span id="xsVal" class="value">50</span></p>
-</div>
-<div class="card">
-<h3>Y SENSITIVITY</h3>
-<input type="range" min="1" max="100" value="50" id="ys">
-<p>Valor: <span id="ysVal" class="value">50</span></p>
-</div>
-<div class="card">
-<h3>AIM PROFILE</h3>
-<select id="aimProfile"><option>Balanced</option><option>Precision</option><option>Fast Movement</option></select>
-<button class="action" onclick="save('aimProfile')">SAVE PROFILE</button>
-</div>
-</div>
-</section>
-
-<section id="mouse" class="page">
-<h1>🖱 MOUSE OPTIMIZER</h1>
-<div class="grid">
-<div class="card">
-<h3>MOUSE DPI</h3>
-<select id="dpi"><option>400 DPI</option><option>800 DPI</option><option>1200 DPI</option><option>1600 DPI</option><option>2400 DPI</option></select>
-</div>
-<div class="card">
-<h3>POINTER SPEED</h3>
-<input type="range" min="1" max="20" value="10" id="pointer">
-<p>Valor: <span id="pointerVal" class="value">10</span></p>
-</div>
-<div class="card">
-<h3>MOUSE ACCELERATION</h3>
-<select id="acceleration"><option>Default</option><option>Disabled</option></select>
-</div>
-<div class="card">
-<h3>RESPONSE PROFILE</h3>
-<select id="response"><option>Balanced</option><option>Gaming</option><option>Precision</option></select>
-<button class="action" onclick="save('dpi')">SAVE SETTINGS</button>
-</div>
-</div>
-</section>
-
-<section id="fps" class="page">
-<h1>⚡ FPS BOOST EMULATOR</h1>
-<div class="grid">
-<div class="card">
-<h3>FPS TARGET</h3>
-<select id="fpsTarget"><option>30 FPS</option><option>60 FPS</option><option>90 FPS</option><option>120 FPS</option></select>
-</div>
-<div class="card">
-<h3>GRAPHICS MODE</h3>
-<select id="graphics"><option>Performance</option><option>Balanced</option><option>Quality</option></select>
-</div>
-<div class="card">
-<h3>RENDER MODE</h3>
-<select id="render"><option>Automatic</option><option>OpenGL</option><option>DirectX</option></select>
-</div>
-<div class="card">
-<h3>CONFIGURATION</h3>
-<button class="action" onclick="save('fpsTarget')">SAVE SETTINGS</button>
-</div>
-</div>
-</section>
-
-<section id="emulator" class="page">
-<h1>🎮 EMULATOR SETTINGS</h1>
-<div class="grid">
-<div class="card">
-<h3>EMULATOR</h3>
-<select id="emulatorName"><option>BlueStacks 5</option><option>MSI App Player</option><option>LDPlayer</option></select>
-</div>
-<div class="card">
-<h3>RESOLUTION</h3>
-<select id="resolution"><option>1280 x 720</option><option>1600 x 900</option><option>1920 x 1080</option></select>
-</div>
-<div class="card">
-<h3>CPU CORES</h3>
-<select id="cpu"><option>2 Cores</option><option>4 Cores</option><option>6 Cores</option></select>
-</div>
-<div class="card">
-<h3>RAM ALLOCATION</h3>
-<select id="ram"><option>2048 MB</option><option>3072 MB</option><option>4096 MB</option><option>6144 MB</option></select>
-</div>
-</div>
-<button class="action" style="margin-top:20px" onclick="save('emulatorName')">SAVE PROFILE</button>
-</section>
-
-<section id="clean" class="page">
-<h1>✦ CLEAN SYSTEM</h1>
-<div class="grid">
-<div class="card">
-<h3>CLEAN SESSION</h3>
-<p>Limpar dados temporários da sessão.</p>
-<button class="action" onclick="sessionStorage.clear();alert('Sessão limpa!')">CLEAR SESSION</button>
-</div>
-<div class="card">
-<h3>CLEAR SETTINGS</h3>
-<p>Apagar configurações guardadas.</p>
-<button class="action" onclick="clearSettings()">CLEAR SETTINGS</button>
-</div>
-</div>
-<div class="info">A limpeza não apaga ficheiros do Windows.</div>
-</section>
-
-<section id="system" class="page">
-<h1>◈ SYSTEM INFO</h1>
-<div class="grid">
-<div class="card"><h3>OPERATING SYSTEM</h3><p id="os"></p></div>
-<div class="card"><h3>BROWSER</h3><p id="browser"></p></div>
-<div class="card"><h3>SCREEN</h3><p id="screen"></p></div>
-<div class="card"><h3>CPU THREADS</h3><p id="cores"></p></div>
-<div class="card"><h3>MEMORY</h3><p id="memory"></p></div>
-<div class="card"><h3>CONNECTION</h3><p id="connection"></p></div>
-</div>
-</section>
-
-<section id="extra" class="page">
-<h1>★ EXTRA TOOLS</h1>
-<div class="grid">
-<div class="card"><h3>⌚ DIGITAL CLOCK</h3><h2 id="clock">00:00:00</h2></div>
-<div class="card"><h3>🎯 AIM TRAINING</h3><p>Pratica a precisão no jogo.</p><button class="action" onclick="alert('Bom treino!')">START TRAINING</button></div>
-<div class="card"><h3>💜 PANEL STATUS</h3><p class="value">SYSTEM ONLINE</p></div>
+<h3>BTSENSI</h3>
+<p>Descarrega uma cópia HTML do painel.</p>
+<button class="action" onclick="downloadPanel()">DOWNLOAD BTSENSI</button>
 </div>
 </section>
 
 </main>
 </div>
 
-<footer>
-BTSENSI ULTRA V3 © 2026 — PURPLE GAMING EXPERIENCE
-</footer>
+<footer>BTSENSI © 2026 — FREE FIRE PANEL</footer>
 
 <script>
 
 function show(id,btn){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+
 document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));
+
 if(btn)btn.classList.add('active');
-else document.querySelectorAll('.nav').forEach(b=>{
-if(b.getAttribute('onclick')?.includes("'"+id+"'"))b.classList.add('active');
+else{
+document.querySelectorAll('.nav').forEach(b=>{
+if(b.getAttribute('onclick')?.includes("'"+id+"'"))
+b.classList.add('active');
 });
 }
-
-function save(id){
-let el=document.getElementById(id);
-if(!el)return;
-localStorage.setItem('btsensi_'+id,el.value);
-alert('Configuração guardada!');
 }
 
-function clearSettings(){
-if(confirm('Apagar todas as configurações?')){
-Object.keys(localStorage).filter(k=>k.startsWith('btsensi_')).forEach(k=>localStorage.removeItem(k));
-location.reload();
-}
-}
+// SABOR HACK
 
-let saborAtivo=localStorage.getItem('saborHack')==='true';
+let sabor=localStorage.getItem('sabor')==='true';
+
+function atualizarSabor(){
+document.getElementById('saborBtn').textContent=
+sabor?'DESATIVAR SABOR HACK':'ATIVAR SABOR HACK';
+
+document.getElementById('saborStatus').textContent=
+sabor?'STATUS: ATIVADO':'STATUS: DESATIVADO';
+
+document.getElementById('hsSection').style.display=
+sabor?'block':'none';
+}
 
 function toggleSabor(){
-saborAtivo=!saborAtivo;
-localStorage.setItem('saborHack',saborAtivo);
+sabor=!sabor;
+localStorage.setItem('sabor',sabor);
 atualizarSabor();
 }
 
-function atualizarSabor(){
-document.getElementById('saborBtn').textContent=saborAtivo?'DESATIVAR SABOR HACK':'ATIVAR SABOR HACK';
-document.getElementById('saborStatus').textContent=saborAtivo?'STATUS: ATIVADO 💜':'STATUS: DESATIVADO';
+// FPS
+
+let fps=localStorage.getItem('fps')==='true';
+
+function atualizarFPS(){
+document.getElementById('fpsBtn').textContent=
+fps?'DESATIVAR FPS EMULADOR HK':'ATIVAR FPS EMULADOR HK';
+
+document.getElementById('fpsStatus').textContent=
+fps?'STATUS: ATIVADO':'STATUS: DESATIVADO';
 }
 
-function toggleFeature(id){
-let active=localStorage.getItem(id)!=='true';
-localStorage.setItem(id,active);
-document.getElementById(id+'Btn').textContent=active?'DESATIVAR':'ATIVAR';
-document.getElementById(id+'Status').textContent=active?'STATUS: ATIVADO':'STATUS: DESATIVADO';
+function toggleFPS(){
+fps=!fps;
+localStorage.setItem('fps',fps);
+atualizarFPS();
 }
 
-function bindRange(id){
-let el=document.getElementById(id);
-let out=document.getElementById(id+'Val');
-if(!el||!out)return;
-function update(){out.textContent=el.value}
-el.addEventListener('input',update);
-update();
-}
+// AIM
 
-['precision','xs','ys','pointer','aimPrecision'].forEach(bindRange);
+let precision=document.getElementById('precision');
 
-document.querySelectorAll('input,select').forEach(el=>{
-if(!el.id)return;
-let saved=localStorage.getItem('btsensi_'+el.id);
-if(saved!==null)el.value=saved;
+precision.addEventListener('input',()=>{
+document.getElementById('precisionValue').textContent=precision.value;
 });
 
+function saveProfile(){
+localStorage.setItem('aimProfile',document.getElementById('profile').value);
+alert('Perfil guardado!');
+}
+
+function savePC(){
+localStorage.setItem('pcProfile',document.getElementById('pcProfile').value);
+document.getElementById('pcStatus').textContent='PERFIL GUARDADO!';
+}
+
 function downloadPanel(){
-let content='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-let blob=new Blob([content],{type:'text/html'});
+let blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
 let a=document.createElement('a');
 a.href=URL.createObjectURL(blob);
-a.download='BTSENSI-ULTRA-V3.html';
+a.download='BTSENSI.html';
 a.click();
 URL.revokeObjectURL(a.href);
 }
 
-document.getElementById('os').textContent=navigator.platform||'Indisponível';
-document.getElementById('browser').textContent=navigator.userAgent;
-document.getElementById('screen').textContent=screen.width+' x '+screen.height;
-document.getElementById('cores').textContent=navigator.hardwareConcurrency||'Indisponível';
-document.getElementById('memory').textContent=navigator.deviceMemory?navigator.deviceMemory+' GB aproximados':'Indisponível';
-document.getElementById('connection').textContent=navigator.onLine?'ONLINE':'OFFLINE';
+document.getElementById('profile').value=localStorage.getItem('aimProfile')||'Balanced';
+document.getElementById('pcProfile').value=localStorage.getItem('pcProfile')||'Balanced';
 
-function clock(){
-document.getElementById('clock').textContent=new Date().toLocaleTimeString();
-}
-
-setInterval(clock,1000);
-clock();
 atualizarSabor();
-
-if(localStorage.getItem('fpshk')==='true'){
-document.getElementById('fpshkBtn').textContent='DESATIVAR';
-document.getElementById('fpshkStatus').textContent='STATUS: ATIVADO';
-}
+atualizarFPS();
 
 </script>
-
 </body>
 </html>
+<section id="sabor" class="page">
+<h1>🔥 SABOR HACK</h1>
+<p class="desc">BTSENSI SPECIAL CONTROL</p>
+
+<div class="card">
+    <h3>💜 SABOR HACK</h3>
+    <p>Controlo do modo especial.</p>
+
+    <button class="action" id="saborBtn"
+    onclick="toggleSabor()">
+        ATIVAR SABOR HACK
+    </button>
+
+    <div class="info" id="saborStatus">
+        STATUS: DESATIVADO
+    </div>
+
+    <div class="info" id="hsStatus" hidden>
+        HS PESCOÇO: ATIVADO
+    </div>
+</div>
+</section>
