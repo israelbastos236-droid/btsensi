@@ -975,3 +975,93 @@ if(localStorage.getItem('btsensiSabor')==='true') {
 
 </body>
 </html>
+<style>
+.fps-hk-card {
+    background: linear-gradient(145deg,#202020,#080808);
+    border: 1px solid #777;
+    border-radius: 17px;
+    padding: 22px;
+    margin: 18px 0;
+    color: white;
+    box-shadow: 0 0 20px #ffffff12;
+}
+
+.fps-hk-title {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.fps-hk-button {
+    background: #222;
+    color: white;
+    border: 1px solid white;
+    padding: 12px 25px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.fps-hk-button.active {
+    background: white;
+    color: black;
+    box-shadow: 0 0 18px #ffffff55;
+}
+
+.fps-hk-status {
+    margin-top: 15px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #999;
+}
+
+.fps-hk-status.active {
+    color: white;
+}
+</style>
+
+<div class="fps-hk-card">
+
+    <div class="fps-hk-title">
+        ⚡ FPS EMULADOR HK
+    </div>
+
+    <p class="fps-hk-status" id="fpsHKStatus">
+        DESATIVADO
+    </p>
+
+    <button
+        class="fps-hk-button"
+        id="fpsHKButton"
+        onclick="toggleFPSHK()">
+        DESATIVADO
+    </button>
+
+</div>
+
+<script>
+function toggleFPSHK() {
+
+    const button = document.getElementById("fpsHKButton");
+    const status = document.getElementById("fpsHKStatus");
+
+    const ativo = button.classList.toggle("active");
+
+    button.textContent = ativo ? "ATIVADO" : "DESATIVADO";
+
+    status.textContent = ativo ? "● ATIVADO" : "DESATIVADO";
+
+    status.classList.toggle("active", ativo);
+
+    localStorage.setItem("fpsEmuladorHK", ativo);
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    if (localStorage.getItem("fpsEmuladorHK") === "true") {
+        toggleFPSHK();
+    }
+
+});
+</script>
