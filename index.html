@@ -569,3 +569,101 @@ loadProfiles();
 
 </body>
 </html>
+<!-- BTSENSI PACK + INSTALAÇÃO -->
+<style>
+.btsensi-download-box {
+    background: linear-gradient(145deg, #19002e, #31005c);
+    border: 1px solid #a000ff;
+    border-radius: 15px;
+    padding: 22px;
+    margin: 20px 0;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 15px #8000ff55;
+}
+
+.btsensi-download-box h2 {
+    color: #d69aff;
+    margin-bottom: 10px;
+}
+
+.btsensi-download-box p {
+    color: #ddd;
+    font-size: 14px;
+}
+
+.btsensi-download-box button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #8000ff, #bd42ff);
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btsensi-download-box button:hover {
+    filter: brightness(1.2);
+}
+</style>
+
+<div class="btsensi-download-box">
+    <h2>💜 BTSENSI DOWNLOAD</h2>
+    <p>Descarrega o pack ou instala a BTSENSI no teu dispositivo.</p>
+
+    <button onclick="baixarBTSENSI()">
+        📦 BAIXAR PACK ZIP
+    </button>
+
+    <button id="btsensiInstallBtn" hidden>
+        📲 INSTALAR BTSENSI
+    </button>
+
+    <p id="btsensiInstallInfo"></p>
+</div>
+
+<script>
+function baixarBTSENSI() {
+    window.location.href =
+    "https://github.com/israelbastos236-droid/btsensi/archive/refs/heads/main.zip";
+}
+
+let btsensiPrompt = null;
+
+const btsensiInstallBtn =
+document.getElementById("btsensiInstallBtn");
+
+const btsensiInstallInfo =
+document.getElementById("btsensiInstallInfo");
+
+window.addEventListener("beforeinstallprompt", function(event) {
+    event.preventDefault();
+    btsensiPrompt = event;
+    btsensiInstallBtn.hidden = false;
+});
+
+btsensiInstallBtn.addEventListener("click", async function() {
+    if (!btsensiPrompt) {
+        btsensiInstallInfo.textContent =
+        "Usa o menu do navegador e escolhe Instalar aplicação ou Adicionar ao ecrã principal.";
+        return;
+    }
+
+    btsensiPrompt.prompt();
+
+    await btsensiPrompt.userChoice;
+
+    btsensiPrompt = null;
+    btsensiInstallBtn.hidden = true;
+});
+
+window.addEventListener("appinstalled", function() {
+    btsensiInstallInfo.textContent =
+    "💜 BTSENSI instalada com sucesso!";
+    btsensiInstallBtn.hidden = true;
+});
+</script>
