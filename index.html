@@ -1,823 +1,100 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08001c">
-<title>BTSENSI ULTRA | Cyberpunk</title>
-
+<section id="anti-over-aim">
 <style>
-:root {
-    --purple:#9500ff;
-    --blue:#008cff;
-    --bg:#070014;
-    --card:#130b27;
-    --text:#ffffff;
+#anti-over-aim {
+  background:#101014;
+  color:white;
+  padding:20px;
+  border:1px solid #a52b3b;
+  border-radius:14px;
+  font-family:Arial,sans-serif;
 }
-
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
+#anti-over-aim h2 {color:#ff4055}
+#anti-over-aim select,
+#anti-over-aim button {
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #a52b3b;
+  background:#211418;
+  color:white;
 }
-
-body {
-    background:var(--bg);
-    color:var(--text);
-    overflow-x:hidden;
-}
-
-body:before {
-    content:"";
-    position:fixed;
-    inset:0;
-    background:
-    radial-gradient(circle at 20% 20%,#4800a044,transparent 35%),
-    radial-gradient(circle at 80% 70%,#0055ff33,transparent 35%);
-    z-index:-1;
-}
-
-#intro {
-    position:fixed;
-    inset:0;
-    z-index:9999;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    background:#080018;
-    animation:introOut 1s ease 4s forwards;
-}
-
-#intro h1 {
-    font-size:clamp(38px,9vw,75px);
-    color:white;
-    text-shadow:0 0 15px var(--purple),0 0 40px var(--blue);
-    animation:pulse 1s infinite alternate;
-}
-
-#intro p {
-    margin-top:18px;
-    color:#bca5ff;
-    letter-spacing:7px;
-    animation:fade 1.5s infinite alternate;
-}
-
-@keyframes pulse {
-    from {transform:scale(.9);text-shadow:0 0 10px var(--purple);}
-    to {transform:scale(1.08);text-shadow:0 0 35px var(--blue);}
-}
-
-@keyframes fade {
-    from {opacity:.3;}
-    to {opacity:1;}
-}
-
-@keyframes introOut {
-    to {opacity:0;visibility:hidden;pointer-events:none;}
-}
-
-header {
-    text-align:center;
-    padding:25px 10px;
-    background:#100522;
-    border-bottom:1px solid var(--purple);
-    box-shadow:0 0 20px #8500ff55;
-}
-
-header h1 {
-    font-size:35px;
-    letter-spacing:5px;
-    text-shadow:0 0 15px var(--purple);
-}
-
-header span {
-    color:#00aaff;
-}
-
-header p {
-    color:#bca5ff;
-    font-size:12px;
-    letter-spacing:4px;
-    margin-top:8px;
-}
-
-.layout {
-    display:flex;
-    min-height:80vh;
-}
-
-.sidebar {
-    width:240px;
-    padding:18px;
-    background:#100820;
-    border-right:1px solid #6500b9;
-}
-
-.sidebar button {
-    display:block;
-    width:100%;
-    padding:14px;
-    margin-bottom:10px;
-    border:1px solid #4e267c;
-    border-radius:9px;
-    background:#1a1030;
-    color:white;
-    cursor:pointer;
-    text-align:left;
-    transition:.3s;
-}
-
-.sidebar button:hover,
-.sidebar button.selected {
-    background:linear-gradient(90deg,#7900e9,#006bce);
-    box-shadow:0 0 15px #8500ff88;
-    transform:translateX(5px);
-}
-
-main {
-    flex:1;
-    padding:25px;
-    min-width:0;
-}
-
-.panel {
-    display:none;
-    animation:panelIn .4s ease;
-}
-
-.panel.active {
-    display:block;
-}
-
-@keyframes panelIn {
-    from {opacity:0;transform:translateY(15px);}
-    to {opacity:1;transform:translateY(0);}
-}
-
-h2 {
-    color:#c99aff;
-    margin-bottom:20px;
-    text-shadow:0 0 10px #7900ff;
-}
-
-.grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:16px;
-}
-
-.card {
-    background:linear-gradient(145deg,#180d30,#0d1834);
-    border:1px solid #6323a8;
-    border-radius:14px;
-    padding:20px;
-    margin-bottom:17px;
-    box-shadow:0 0 12px #6500ff22;
-    transition:.3s;
-}
-
-.card:hover {
-    transform:translateY(-4px);
-    box-shadow:0 0 20px #7800ff66;
-}
-
-.card h3 {
-    color:#c99aff;
-    margin-bottom:12px;
-}
-
-.description {
-    color:#bbb;
-    font-size:13px;
-    line-height:1.6;
-    margin-bottom:15px;
-}
-
-.action,.toggle {
-    border:0;
-    padding:12px 17px;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-    color:white;
-    background:linear-gradient(90deg,#8500ff,#007bff);
-    transition:.3s;
-}
-
-.action:hover,.toggle:hover {
-    transform:scale(1.04);
-    box-shadow:0 0 18px #8d00ff;
-}
-
-.toggle {
-    background:#302541;
-    border:1px solid #7653a2;
-}
-
-.toggle.on {
-    background:linear-gradient(90deg,#008cff,#8b00ff);
-}
-
-.status {
-    color:#bba8d8;
-    margin-top:12px;
-    font-size:13px;
-}
-
-input,select {
-    width:100%;
-    padding:12px;
-    margin:9px 0 15px;
-    border-radius:8px;
-    background:#100b20;
-    color:white;
-    border:1px solid #7540a8;
-}
-
-label {
-    color:#d4baff;
-    font-size:14px;
-}
-
-.big-number {
-    font-size:30px;
-    color:#00aaff;
-    font-weight:bold;
-}
-
-.discord-btn {
-    display:block;
-    text-align:center;
-    text-decoration:none;
-    padding:15px;
-    margin-top:12px;
-    border-radius:9px;
-    color:white;
-    font-weight:bold;
-    background:linear-gradient(90deg,#6500ff,#007bff);
-    transition:.3s;
-}
-
-.discord-btn:hover {
-    transform:scale(1.03);
-    box-shadow:0 0 20px #8500ff;
-}
-
-#particles {
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:-1;
-    overflow:hidden;
-}
-
-.particle {
-    position:absolute;
-    width:3px;
-    height:3px;
-    background:#a64dff;
-    border-radius:50%;
-    box-shadow:0 0 10px #a64dff;
-    animation:float 8s linear infinite;
-}
-
-@keyframes float {
-    from {transform:translateY(100vh);opacity:0;}
-    20% {opacity:1;}
-    to {transform:translateY(-10vh);opacity:0;}
-}
-
-footer {
-    text-align:center;
-    padding:25px;
-    color:#8875a5;
-    border-top:1px solid #38205a;
-}
-
-.small {
-    color:#aaa;
-    font-size:12px;
-    margin-top:10px;
-}
-
-@media(max-width:750px) {
-    .layout {flex-direction:column;}
-    .sidebar {
-        width:100%;
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:7px;
-    }
-    .sidebar button {
-        margin:0;
-        font-size:12px;
-        padding:12px 7px;
-    }
-    main {padding:14px;}
-    header h1 {font-size:27px;}
+#anti-over-aim button {cursor:pointer;font-weight:bold}
+#anti-over-aim button.active {background:#7c1829}
+#anti-over-aim .result {
+  padding:12px;
+  background:#1c1c22;
+  border-radius:8px;
+  margin-top:12px;
 }
 </style>
-</head>
 
-<body>
+<h2>🎯 ANTI-OVER AIM</h2>
+<p>Controlo de sensibilidade para reduzir a mira acima da cabeça.</p>
 
-<div id="particles"></div>
-
-<div id="intro">
-    <h1>VEM FARMAR!</h1>
-    <p>BTSENSI ULTRA</p>
-</div>
-
-<header>
-    <h1>BT<span>SENSI</span></h1>
-    <p>ULTRA CYBERPUNK EDITION</p>
-</header>
-
-<div class="layout">
-
-<nav class="sidebar">
-    <button class="selected" onclick="show('dashboard',this)">🏠 DASHBOARD</button>
-    <button onclick="show('sensi',this)">🎯 GERAR SENSI</button>
-    <button onclick="show('profiles',this)">📁 PERFIS GUARDADOS</button>
-    <button onclick="show('aim',this)">⚡ AIM PRO</button>
-    <button onclick="show('boost',this)">🚀 PC BOOST</button>
-    <button onclick="show('hack',this)">🔥 SABOR HACK</button>
-    <button onclick="show('fps',this)">🎮 FPS EMULADOR HK</button>
-    <button onclick="show('downloads',this)">📦 DOWNLOADS</button>
-    <button onclick="show('discord',this)">💎 ADQUIRIR PAINEL</button>
-</nav>
-
-<main>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="panel active">
-
-<h2>⚡ PAINEL PRINCIPAL</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>🎯 GERADOR DE SENSI</h3>
-<p class="description">Gera configurações para Android e iOS.</p>
-<button class="action" onclick="show('sensi')">ABRIR</button>
-</div>
-
-<div class="card">
-<h3>⚡ AIM PRO</h3>
-<p class="description">Escolhe e guarda os teus perfis de configuração.</p>
-<button class="action" onclick="show('aim')">ABRIR</button>
-</div>
-
-<div class="card">
-<h3>🚀 PC BOOST</h3>
-<p class="description">Consulta recomendações para o teu computador.</p>
-<button class="action" onclick="show('boost')">ABRIR</button>
-</div>
-
-<div class="card">
-<h3>🎮 FPS EMULADOR HK</h3>
-<p class="description">Configura o perfil visual do emulador.</p>
-<button class="action" onclick="show('fps')">ABRIR</button>
-</div>
-
-<div class="card">
-<h3>📦 BTSENSI PACK</h3>
-<p class="description">Descarrega os ficheiros do projeto.</p>
-<button class="action" onclick="baixarPack()">BAIXAR PACK</button>
-</div>
-
-<div class="card">
-<h3>💎 COMUNIDADE BTSENSI</h3>
-<p class="description">Entra no Discord e fala com a equipa.</p>
-<button class="action" onclick="show('discord')">ENTRAR</button>
-</div>
-
-</div>
-</section>
-
-<!-- GERADOR -->
-<section id="sensi" class="panel">
-<h2>🎯 GERADOR DE SENSIBILIDADE</h2>
-
-<div class="card">
-<label>Seleciona o dispositivo</label>
-
-<select id="device">
-<optgroup label="Samsung">
-<option>Samsung Galaxy A13</option>
-<option>Samsung Galaxy A14</option>
-<option>Samsung Galaxy A15</option>
-<option>Samsung Galaxy A24</option>
-<option>Samsung Galaxy A34</option>
-<option>Samsung Galaxy A54</option>
-<option>Samsung Galaxy S21</option>
-<option>Samsung Galaxy S22</option>
-<option>Samsung Galaxy S23</option>
-</optgroup>
-
-<optgroup label="Tecno">
-<option>Tecno Camon 19</option>
-<option>Tecno Spark 10</option>
-<option>Tecno Spark 20</option>
-</optgroup>
-
-<optgroup label="Infinix">
-<option>Infinix Hot 30</option>
-<option>Infinix Hot 40</option>
-<option>Infinix Note 30</option>
-</optgroup>
-
-<optgroup label="Xiaomi">
-<option>Redmi Note 12</option>
-<option>Redmi Note 13</option>
-<option>Redmi 13C</option>
-</optgroup>
-
-<optgroup label="iPhone">
-<option>iPhone 7 Plus</option>
-<option>iPhone 8 Plus</option>
-<option>iPhone X</option>
-<option>iPhone 11</option>
-<option>iPhone 12</option>
-<option>iPhone 13</option>
-<option>iPhone 14</option>
-<option>iPhone 15</option>
-<option>iPhone 16</option>
-</optgroup>
+<select id="aoa-device">
+  <option value="mobile">Samsung A13</option>
+  <option value="pc">BlueStacks 5</option>
 </select>
 
-<button class="action" onclick="generateSensi()">GERAR SENSI</button>
+<button id="aoa-activate">ATIVAR ANTI-OVER AIM</button>
 
-<div id="sensiResult" class="status"></div>
-
-<button class="action" onclick="saveProfile()">GUARDAR PERFIL</button>
-</div>
-</section>
-
-<!-- PERFIS -->
-<section id="profiles" class="panel">
-<h2>📁 PERFIS GUARDADOS</h2>
-<div class="card">
-<div id="savedProfiles">Nenhum perfil guardado.</div>
-</div>
-</section>
-
-<!-- AIM PRO -->
-<section id="aim" class="panel">
-<h2>⚡ BTSENSI AIM PRO</h2>
-
-<div class="card">
-<h3>CONFIGURAÇÃO AIM</h3>
-
-<label>Modo de configuração</label>
-<select id="aimMode">
-<option>Equilibrado</option>
-<option>Precisão</option>
-<option>Rápido</option>
-<option>Personalizado</option>
-</select>
-
-<button class="action" onclick="generateAim()">GUARDAR CONFIGURAÇÃO</button>
-<p id="aimResult" class="status"></p>
+<div class="result">
+  <p>Estado: <strong id="aoa-status">DESATIVADO</strong></p>
+  <p>Geral: <strong id="aoa-general">—</strong></p>
+  <p>Ponto vermelho: <strong id="aoa-red">—</strong></p>
+  <p>Mira 2x: <strong id="aoa-2x">—</strong></p>
+  <p>Mira 4x: <strong id="aoa-4x">—</strong></p>
 </div>
 
-<div class="card">
-<h3>AIM BO</h3>
-<p class="description">Estado visual do perfil selecionado.</p>
-<button class="toggle" id="aimToggle" onclick="toggleButton('aimToggle','aimStatus')">DESATIVADO</button>
-<p id="aimStatus" class="status">Estado: Desativado</p>
-</div>
-</section>
-
-<!-- PC BOOST -->
-<section id="boost" class="panel">
-<h2>🚀 PC BOOST</h2>
-
-<div class="card">
-<h3>PERFIL DE DESEMPENHO</h3>
-<p class="description">Ativa o estado visual do perfil de configuração.</p>
-<button class="toggle" id="boostToggle" onclick="toggleButton('boostToggle','boostStatus')">DESATIVADO</button>
-<p id="boostStatus" class="status">Estado: Desativado</p>
-</div>
-
-<div class="card">
-<h3>EMULADOR</h3>
-<select id="emulator">
-<option>BlueStacks 5</option>
-<option>MSI App Player</option>
-<option>LDPlayer</option>
-</select>
-<button class="action" onclick="saveEmulator()">GUARDAR EMULADOR</button>
-<p id="emulatorStatus" class="status"></p>
-</div>
-
-<div class="card">
-<h3>RECOMENDAÇÃO</h3>
-<p class="description">Fecha aplicações desnecessárias e mantém os controladores do PC atualizados. O painel não altera automaticamente as definições do Windows.</p>
-</div>
-</section>
-
-<!-- SABOR HACK -->
-<section id="hack" class="panel">
-<h2>🔥 SABOR HACK</h2>
-
-<div class="card">
-<h3>SABOR HACK</h3>
-<p class="description">Controlo visual do perfil experimental BTSENSI.</p>
-
-<button class="toggle" id="saborToggle" onclick="toggleSabor()">DESATIVADO</button>
-
-<p id="saborStatus" class="status">Estado: Desativado</p>
-</div>
-</section>
-
-<!-- FPS -->
-<section id="fps" class="panel">
-<h2>🎮 FPS EMULADOR HK</h2>
-
-<div class="card">
-<h3>FPS EMULADOR HK</h3>
-<p class="description">Seleciona o perfil de FPS para consultar.</p>
-
-<select id="fpsValue">
-<option>60 FPS</option>
-<option>90 FPS</option>
-<option>120 FPS</option>
-<option>144 FPS</option>
-</select>
-
-<button class="toggle" id="fpsToggle" onclick="toggleButton('fpsToggle','fpsStatus')">DESATIVADO</button>
-<p id="fpsStatus" class="status">Estado: Desativado</p>
-</div>
-</section>
-
-<!-- DOWNLOADS -->
-<section id="downloads" class="panel">
-<h2>📦 BTSENSI DOWNLOAD CENTER</h2>
-
-<div class="card">
-<h3>BAIXAR BTSENSI PACK</h3>
-<p class="description">Descarrega o código e os ficheiros do projeto em formato ZIP.</p>
-<button class="action" onclick="baixarPack()">📦 BAIXAR PACK ZIP</button>
-</div>
-
-<div class="card">
-<h3>INSTALAR BTSENSI</h3>
-<p class="description">Quando a instalação estiver disponível no navegador, poderás instalar a aplicação.</p>
-<button class="action" id="installBtn" onclick="installApp()" hidden>📲 INSTALAR BTSENSI</button>
-<p class="status" id="installInfo">No celular, também podes usar o menu do navegador e escolher Adicionar ao ecrã principal.</p>
-</div>
-</section>
-
-<!-- DISCORD -->
-<section id="discord" class="panel">
-<h2>💎 BTSENSI COMMUNITY</h2>
-
-<div class="card">
-<h3>⚡ VEM FARMAR COM A BTSENSI!</h3>
-
-<p class="description">
-Queres adquirir o painel, esclarecer dúvidas ou falar com a equipa?
-Entra no nosso Discord!
-</p>
-
-<a class="discord-btn" href="https://discord.gg/uvcaaxwsY" target="_blank" rel="noopener">
-💎 ADQUIRIR PAINEL
-</a>
-
-<a class="discord-btn" href="https://discord.gg/uvcaaxwsY" target="_blank" rel="noopener">
-🎮 ENTRAR NA COMUNIDADE
-</a>
-
-<a class="discord-btn" href="https://discord.gg/uvcaaxwsY" target="_blank" rel="noopener">
-🛠️ FALAR COM SUPORTE
-</a>
-
-<p class="small">A aquisição e a confirmação de acesso são tratadas pela equipa no Discord.</p>
-</div>
-</section>
-
-</main>
-</div>
-
-<footer>
-BTSENSI ULTRA © 2026 | CYBERPUNK EDITION
-</footer>
+<p id="aoa-message">Escolhe o teu dispositivo.</p>
 
 <script>
-// NAVEGAÇÃO
-function show(id,button) {
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+(() => {
+  const profiles = {
+    mobile: {general:85, red:80, x2:75, x4:70},
+    pc: {general:80, red:75, x2:70, x4:65}
+  };
 
-    document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('selected'));
-    if(button) button.classList.add('selected');
+  const device = document.getElementById('aoa-device');
+  const button = document.getElementById('aoa-activate');
+  const status = document.getElementById('aoa-status');
+  const message = document.getElementById('aoa-message');
 
-    window.scrollTo({top:0,behavior:'smooth'});
-}
+  let active = false;
 
-// PARTÍCULAS
-const particleBox=document.getElementById('particles');
+  function showProfile() {
+    const p = profiles[device.value];
+    document.getElementById('aoa-general').textContent = p.general;
+    document.getElementById('aoa-red').textContent = p.red;
+    document.getElementById('aoa-2x').textContent = p.x2;
+    document.getElementById('aoa-4x').textContent = p.x4;
+  }
 
-for(let i=0;i<45;i++){
-    const p=document.createElement('div');
-    p.className='particle';
-    p.style.left=Math.random()*100+'%';
-    p.style.animationDelay=Math.random()*8+'s';
-    p.style.animationDuration=(5+Math.random()*8)+'s';
-    particleBox.appendChild(p);
-}
+  device.addEventListener('change', () => {
+    active = false;
+    status.textContent = 'DESATIVADO';
+    button.textContent = 'ATIVAR ANTI-OVER AIM';
+    button.classList.remove('active');
+    showProfile();
+  });
 
-// TOGGLES VISUAIS
-function toggleButton(buttonId,statusId) {
-    const b=document.getElementById(buttonId);
-    b.classList.toggle('on');
+  button.addEventListener('click', () => {
+    active = !active;
+    status.textContent = active ? 'ATIVADO' : 'DESATIVADO';
+    button.textContent = active
+      ? 'DESATIVAR ANTI-OVER AIM'
+      : 'ATIVAR ANTI-OVER AIM';
+    button.classList.toggle('active', active);
 
-    const active=b.classList.contains('on');
-    b.textContent=active?'ATIVADO':'DESATIVADO';
+    showProfile();
 
-    document.getElementById(statusId).textContent=
-        active?'Estado: Ativado':'Estado: Desativado';
+    message.textContent = active
+      ? 'Perfil de sensibilidade ativado. Aplica estes valores nas definições do jogo.'
+      : 'Perfil desativado.';
+  });
 
-    localStorage.setItem(buttonId,active);
-}
-
-function restoreToggle(id,statusId) {
-    const active=localStorage.getItem(id)==='true';
-    const b=document.getElementById(id);
-
-    if(!b)return;
-
-    b.classList.toggle('on',active);
-    b.textContent=active?'ATIVADO':'DESATIVADO';
-
-    document.getElementById(statusId).textContent=
-        active?'Estado: Ativado':'Estado: Desativado';
-}
-
-// SABOR HACK
-function toggleSabor() {
-    const b=document.getElementById('saborToggle');
-    b.classList.toggle('on');
-
-    const active=b.classList.contains('on');
-
-    b.textContent=active?'ATIVADO':'DESATIVADO';
-
-    document.getElementById('saborStatus').textContent=
-        active?'Estado: Ativado':'Estado: Desativado';
-
-    localStorage.setItem('saborToggle',active);
-}
-
-// GERADOR
-let currentProfile=null;
-
-function generateSensi() {
-    const device=document.getElementById('device').value;
-
-    const seed=Array.from(device).reduce((a,c)=>a+c.charCodeAt(0),0);
-
-    function val(n){
-        return 100+((seed*(n+7))%101);
-    }
-
-    currentProfile={
-        device,
-        geral:val(1),
-        vermelho:val(2),
-        mira2x:val(3),
-        mira4x:val(4),
-        awm:val(5),
-        camera:val(6)
-    };
-
-    document.getElementById('sensiResult').innerHTML=`
-        <br>
-        <h3>💜 SENSIBILIDADE GERADA</h3>
-        <p>DISPOSITIVO: ${currentProfile.device}</p>
-        <br>
-        <p>GERAL: ${currentProfile.geral}</p>
-        <p>PONTO VERMELHO: ${currentProfile.vermelho}</p>
-        <p>MIRA 2X: ${currentProfile.mira2x}</p>
-        <p>MIRA 4X: ${currentProfile.mira4x}</p>
-        <p>MIRA AWM: ${currentProfile.awm}</p>
-        <p>CÂMARA LIVRE: ${currentProfile.camera}</p>
-    `;
-}
-
-// GUARDAR PERFIS
-function saveProfile() {
-    if(!currentProfile){
-        alert('Gera uma sensibilidade primeiro!');
-        return;
-    }
-
-    let profiles=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
-
-    profiles.push(currentProfile);
-
-    localStorage.setItem('btsensiProfiles',JSON.stringify(profiles));
-
-    loadProfiles();
-    alert('Perfil guardado com sucesso!');
-}
-
-function loadProfiles() {
-    const profiles=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
-    const box=document.getElementById('savedProfiles');
-
-    box.innerHTML=profiles.length
-    ?profiles.map((p,i)=>`
-        <div class="card">
-            <h3>${p.device}</h3>
-            Geral: ${p.geral}<br>
-            Ponto vermelho: ${p.vermelho}<br>
-            Mira 2X: ${p.mira2x}<br>
-            Mira 4X: ${p.mira4x}<br>
-            Mira AWM: ${p.awm}<br>
-            Câmara livre: ${p.camera}<br><br>
-            <button class="action" onclick="deleteProfile(${i})">APAGAR PERFIL</button>
-        </div>
-    `).join('')
-    :'Nenhum perfil guardado.';
-}
-
-function deleteProfile(index) {
-    let profiles=JSON.parse(localStorage.getItem('btsensiProfiles')||'[]');
-    profiles.splice(index,1);
-    localStorage.setItem('btsensiProfiles',JSON.stringify(profiles));
-    loadProfiles();
-}
-
-// AIM
-function generateAim() {
-    const mode=document.getElementById('aimMode').value;
-    localStorage.setItem('aimMode',mode);
-
-    document.getElementById('aimResult').textContent=
-        'Configuração guardada: '+mode;
-}
-
-// EMULADOR
-function saveEmulator() {
-    const emulator=document.getElementById('emulator').value;
-    localStorage.setItem('btsensiEmulator',emulator);
-    document.getElementById('emulatorStatus').textContent=
-        'Emulador selecionado: '+emulator;
-}
-
-// DOWNLOAD PACK
-function baixarPack() {
-    window.location.href=
-    'https://github.com/israelbastos236-droid/btsensi/archive/refs/heads/main.zip';
-}
-
-// INSTALAÇÃO PWA
-let installPrompt=null;
-
-window.addEventListener('beforeinstallprompt',event=>{
-    event.preventDefault();
-    installPrompt=event;
-    document.getElementById('installBtn').hidden=false;
-});
-
-async function installApp() {
-    if(!installPrompt){
-        document.getElementById('installInfo').textContent=
-        'Usa o menu do navegador e escolhe Instalar aplicação ou Adicionar ao ecrã principal. A instalação automática precisa de configuração PWA.';
-        return;
-    }
-
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-    installPrompt=null;
-    document.getElementById('installBtn').hidden=true;
-}
-
-// RESTAURAR DADOS
-restoreToggle('aimToggle','aimStatus');
-restoreToggle('boostToggle','boostStatus');
-restoreToggle('fpsToggle','fpsStatus');
-
-if(localStorage.getItem('saborToggle')==='true'){
-    document.getElementById('saborToggle').classList.add('on');
-    document.getElementById('saborToggle').textContent='ATIVADO';
-    document.getElementById('saborStatus').textContent='Estado: Ativado';
-}
-
-loadProfiles();
-
-const savedEmulator=localStorage.getItem('btsensiEmulator');
-if(savedEmulator){
-    document.getElementById('emulator').value=savedEmulator;
-    document.getElementById('emulatorStatus').textContent=
-        'Emulador selecionado: '+savedEmulator;
-}
+  showProfile();
+})();
 </script>
-
-</body>
-</html>
-https://discord.gg/9XASzbUG5
+</section>
